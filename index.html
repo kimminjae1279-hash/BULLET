@@ -31,4 +31,3943 @@
        ========================================================================= */
     :root {
       --cover-bg: #141414;
-      --paper-bg
+      --paper-bg: #FFFFFF;
+      --paper-dot: #E2E2E2;
+      --surface: #F7F7F7;
+      --surface-hover: #EFEFEF;
+      --ink-1: #111111;
+      --ink-2: #555555;
+      --ink-3: #8C8C8C;
+      --ink-4: #BDBDBD;
+      --border: #E6E6E6;
+      --border-strong: #111111;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cover-bg);
+      color: var(--ink-1);
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Desktop: Matte Black Hardcover Diary Frame around Pure White Inner Paper */
+    .diary-outer {
+      min-height: 100%;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at 20% 10%, #1F1F1F 0%, #141414 60%, #0D0D0D 100%);
+      padding: 0;
+    }
+
+    .diary-book {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 100%;
+      background-color: var(--paper-bg);
+      background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 520px) {
+      .diary-outer {
+        padding: 18px 16px;
+      }
+      .diary-book {
+        max-width: 448px;
+        height: min(880px, calc(100dvh - 36px));
+        border-radius: 22px;
+        border: 8px solid #1E1E1E;
+        box-shadow:
+          0 28px 64px rgba(0, 0, 0, 0.55),
+          inset 4px 0 0 rgba(0, 0, 0, 0.04),
+          0 0 0 1px #2E2E2E;
+      }
+    }
+
+    /* Paper Glass Header / Footer */
+    .paper-bar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Clean scrollbar */
+    .scroll-area {
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: #D4D4D4;
+      border-radius: 999px;
+    }
+
+    /* Accordion chevron rotation */
+    .chevron-icon {
+      transition: transform 0.18s ease;
+    }
+    .chevron-open {
+      transform: rotate(180deg);
+    }
+
+    /* Bullet Symbol Button */
+    .bullet-btn {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+    }
+    .bullet-btn:active {
+      transform: scale(0.9);
+      background-color: #EFEFEF;
+    }
+
+    /* Schedule Time Block Styles */
+    .time-block {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      border-radius: 8px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      overflow: hidden;
+      transition: box-shadow 0.15s ease;
+    }
+    .time-block.dragging {
+      z-index: 40 !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0.96;
+    }
+    .resize-handle {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ns-resize;
+      z-index: 5;
+      touch-action: none;
+    }
+    .resize-handle-top {
+      top: 0;
+    }
+    .resize-handle-bottom {
+      bottom: 0;
+    }
+    .resize-grip {
+      width: 24px;
+      height: 2.5px;
+      border-radius: 99px;
+      opacity: 0.45;
+    }
+
+    /* Monochrome hatch pattern for Disrupted actual blocks */
+    .bg-hatch {
+      background-color: #F5F5F5;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        #E6E6E6 5px,
+        #E6E6E6 6px
+      );
+    }
+
+    /* Bottom sheet animation */
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-anim {
+      animation: slideUp 0.18s ease-out;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: absolute;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(10px);
+      background: #111111;
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="diary-outer">
+    <div id="app" class="diary-book">
+      <!-- Top Header -->
+      <header id="app-header" class="paper-bar border-b border-[#E6E6E6] shrink-0 z-20" style="padding-top: var(--safe-top);"></header>
+
+      <!-- Main Content -->
+      <main id="app-main" class="scroll-area flex-1 relative"></main>
+
+      <!-- Context Bottom Input / Action Bar -->
+      <div id="app-bottom-bar" class="paper-bar border-t border-[#E6E6E6] shrink-0 z-20"></div>
+
+      <!-- Bottom Navigation (4 Tabs) -->
+      <nav id="app-nav" class="paper-bar border-t border-[#E6E6E6] shrink-0 z-20" style="padding-bottom: var(--safe-bottom);"></nav>
+
+      <!-- Modal / Bottom Sheet Overlay -->
+      <div id="modal-root" class="hidden absolute inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4"></div>
+
+      <!-- Toast Message -->
+      <div id="toast" class="toast-box"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for JSON restore -->
+  <input id="json-import-input" type="file" accept=".json,application/json" class="hidden" />
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, DATE HELPERS & PWA MANIFEST REGISTRATION
+       ========================================================================= */
+    const APP_VERSION = 'v1.1.0';
+    const STORAGE_KEY = 'minimal_bujo_diary_state_v1';
+    const START_HOUR = 6;   // 06:00
+    const END_HOUR = 24;    // 24:00 (18 hours)
+    const PX_PER_MIN = 1;   // 60px per hour -> 5min = 5px
+    const SNAP_MINUTES = 5; // 5분 단위 이동 & 리사이즈
+    const MIN_DURATION = 5; // 최소 5분 블록
+    const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+    const MONO_SHADES = ['#111111', '#404040', '#6E6E6E', '#9B9B9B', '#C4C4C4', '#292929', '#575757'];
+
+    // Register dynamic PWA manifest only on http/https (prevents about:srcdoc preview warnings)
+    (function registerPwaManifest() {
+      try {
+        if (window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+          const manifest = {
+            name: '불렛저널 · 미니멀 플래너',
+            short_name: '불렛저널',
+            start_url: './',
+            display: 'standalone',
+            background_color: '#141414',
+            theme_color: '#FFFFFF',
+            icons: [
+              {
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23111111'/%3E%3Crect x='42' y='36' width='108' height='120' rx='12' fill='%23FFFFFF'/%3E%3Ccircle cx='70' cy='70' r='7' fill='%23111111'/%3E%3Crect x='88' y='65' width='42' height='9' rx='4.5' fill='%23111111'/%3E%3Cpath d='M63 93l14 14m0-14l-14 14' stroke='%23111111' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='88' y='96' width='36' height='9' rx='4.5' fill='%23888888'/%3E%3C/svg%3E",
+                sizes: '192x192',
+                type: 'image/svg+xml'
+              }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = url;
+          document.head.appendChild(link);
+        }
+      } catch (err) {
+        // Ignore in restricted sandbox
+      }
+    })();
+
+    function uid(prefix) {
+      return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function toDateStr(dateObj) {
+      return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+    }
+
+    function parseDateStr(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
+
+    function getTodayStr() {
+      return toDateStr(new Date());
+    }
+
+    function addDays(dateStr, delta) {
+      const dt = parseDateStr(dateStr);
+      dt.setDate(dt.getDate() + delta);
+      return toDateStr(dt);
+    }
+
+    function formatShortDate(dateStr) {
+      const dt = parseDateStr(dateStr);
+      return `${dt.getMonth() + 1}/${dt.getDate()} (${WEEKDAYS_KO[dt.getDay()]})`;
+    }
+
+    function formatMonthLabel(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      return `${y}년 ${m}월`;
+    }
+
+    // Monday-based week key (YYYY-MM-DD of that Monday)
+    function getWeekMonday(dateStr) {
+      const dt = parseDateStr(dateStr);
+      const day = dt.getDay(); // 0=Sun, 1=Mon...
+      const diff = day === 0 ? -6 : 1 - day;
+      dt.setDate(dt.getDate() + diff);
+      return toDateStr(dt);
+    }
+
+    function formatWeekLabel(mondayStr) {
+      const mon = parseDateStr(mondayStr);
+      const sun = parseDateStr(addDays(mondayStr, 6));
+      const weekOfMonth = Math.ceil((mon.getDate() + new Date(mon.getFullYear(), mon.getMonth(), 1).getDay()) / 7);
+      return `${mon.getMonth() + 1}월 ${weekOfMonth}주차 (${mon.getMonth() + 1}/${mon.getDate()}–${sun.getMonth() + 1}/${sun.getDate()})`;
+    }
+
+    function minToTime(totalMin) {
+      const clamped = Math.max(0, Math.min(24 * 60, Math.round(totalMin)));
+      const h = Math.floor(clamped / 60);
+      const m = clamped % 60;
+      return `${pad2(h)}:${pad2(m)}`;
+    }
+
+    function timeToMin(hhmm) {
+      if (!hhmm || typeof hhmm !== 'string') return START_HOUR * 60;
+      const parts = hhmm.split(':').map(Number);
+      return (parts[0] || 0) * 60 + (parts[1] || 0);
+    }
+
+    function formatDurationKo(mins) {
+      const m = Math.max(0, Math.round(mins));
+      if (m < 60) return `${m}분`;
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      return rem === 0 ? `${h}시간` : `${h}시간 ${rem}분`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeTag(raw) {
+      if (!raw) return '';
+      const clean = String(raw).trim().replace(/^#+/, '').replace(/\s+/g, '');
+      return clean ? '#' + clean : '';
+    }
+
+    /* =========================================================================
+       2. STATE & SEED DATA (RELATIVE TO REAL TODAY)
+       ========================================================================= */
+    function createInitialState() {
+      const d0 = getTodayStr();
+      const d1 = addDays(d0, -1);
+      const d2 = addDays(d0, -2);
+      const d3 = addDays(d0, -3);
+      const d8 = addDays(d0, -8);
+
+      return {
+        version: APP_VERSION,
+        lastSavedAt: new Date().toISOString(),
+        goals: [
+          {
+            id: 'goal_1',
+            title: '시니어 프로덕트/개발 직무 이직 성공',
+            tag: '#이직',
+            horizon: '6개월',
+            memo: '포트폴리오 완성 + 주 3회 코딩/사례 정리'
+          },
+          {
+            id: 'goal_2',
+            title: '주 4회 러닝 및 체지방 15% 유지',
+            tag: '#건강',
+            horizon: '1년',
+            memo: '아침 20분 러닝 또는 스트레칭으로 문턱 낮추기'
+          },
+          {
+            id: 'goal_3',
+            title: '1인 미니멀 웹앱 서비스 출시',
+            tag: '#아이디어',
+            horizon: '1년',
+            memo: '불렛저널 + 시간표 결합 프로덕트 실사용 검증'
+          },
+          {
+            id: 'goal_4',
+            title: '매달 비문학·사고력 책 2권 완독',
+            tag: '#독서',
+            horizon: '인생',
+            memo: '읽고 끝내지 않고 메모(-) 3줄 이상 남기기'
+          }
+        ],
+        habits: [
+          {
+            id: 'hab_1',
+            title: '아침 3km 러닝',
+            easyTitle: '현관 밖 5분 산책',
+            tag: '#건강',
+            place: '한강 공원',
+            memo: '비 오면 실내 스트레칭 5분으로 대체'
+          },
+          {
+            id: 'hab_2',
+            title: '포트폴리오 1섹션 정리',
+            easyTitle: '노트 열고 3줄만 적기',
+            tag: '#이직',
+            place: '집 책상',
+            memo: '성과 수치 위주로 1문단씩 다듬기'
+          },
+          {
+            id: 'hab_3',
+            title: '잠들기 전 독서 20분',
+            easyTitle: '책 2페이지 읽기',
+            tag: '#독서',
+            place: '침대 옆',
+            memo: '스마트폰 거실에 두고 종이책 펼치기'
+          }
+        ],
+        days: {
+          [d0]: {
+            habitStatus: {
+              hab_1: { done: true, easy: false },
+              hab_2: { done: false, easy: false },
+              hab_3: { done: false, easy: false }
+            },
+            entries: [
+              {
+                id: 'ent_01',
+                type: 'task',
+                text: '이력서 핵심 프로젝트 성과 3가지 수치화',
+                status: 'done',
+                tag: '#이직',
+                place: '집 책상',
+                memo: '전년 대비 매출 성장률, 자동화 절감 시간 강조',
+                planStart: '09:00',
+                planEnd: '10:30'
+              },
+              {
+                id: 'ent_02',
+                type: 'task',
+                text: '불렛저널 시간표 드래그 UX 최종 점검',
+                status: 'open',
+                tag: '#아이디어',
+                place: '카페',
+                memo: '5분 단위 이동과 터치 감도 체크',
+                planStart: '14:00',
+                planEnd: '15:30'
+              },
+              {
+                id: 'ent_03',
+                type: 'event',
+                text: '주간 업무 싱크 미팅',
+                status: 'open',
+                tag: '',
+                place: '본사 3층 회의실',
+                memo: '다음 주 마일스톤 확정 완료'
+              },
+              {
+                id: 'ent_04',
+                type: 'note',
+                text: '완벽하게 하려다 멈추기보다, 5분 버전으로라도 흐름을 끊지 않는 게 핵심',
+                status: 'open',
+                tag: '#독서',
+                place: '',
+                memo: ''
+              },
+              {
+                id: 'ent_05',
+                type: 'task',
+                text: '택배 반품 접수 및 영수증 정리',
+                status: 'open',
+                tag: '',
+                place: '편의점',
+                memo: ''
+              }
+            ],
+            actuals: [
+              {
+                id: 'act_01',
+                start: '09:00',
+                end: '10:30',
+                kept: true,
+                text: '이력서 핵심 프로젝트 성과 3가지 수치화',
+                reason: '',
+                linkedEntryId: 'ent_01'
+              },
+              {
+                id: 'act_02',
+                start: '11:00',
+                end: '12:00',
+                kept: false,
+                text: '긴급 자료 수정 대응',
+                reason: '오전 갑작스런 팀 요청으로 일정 밀림',
+                linkedEntryId: ''
+              }
+            ]
+          },
+          [d1]: {
+            habitStatus: {
+              hab_1: { done: true, easy: true },
+              hab_2: { done: true, easy: false },
+              hab_3: { done: true, easy: false }
+            },
+            entries: [
+              {
+                id: 'ent_11',
+                type: 'task',
+                text: '관심 채용 공고 3곳 JD 분석',
+                status: 'done',
+                tag: '#이직',
+                place: '',
+                memo: '공통 요구 역량 키워드 추출 완료',
+                planStart: '10:00',
+                planEnd: '11:30'
+              },
+              {
+                id: 'ent_12',
+                type: 'task',
+                text: '운동화 세탁 맡기기',
+                status: 'open',
+                tag: '#건강',
+                place: '동네 세탁소',
+                memo: ''
+              },
+              {
+                id: 'ent_13',
+                type: 'task',
+                text: '기술 면접 예상 질문 5개 초안 작성',
+                status: 'open',
+                tag: '#이직',
+                place: '',
+                memo: '시스템 설계 질문 위주'
+              },
+              {
+                id: 'ent_14',
+                type: 'note',
+                text: '시간표 오른쪽에 실제 한 일을 적으니 오후 집중력이 떨어지는 구간이 선명히 보임',
+                status: 'open',
+                tag: '#아이디어',
+                place: '',
+                memo: ''
+              }
+            ],
+            actuals: [
+              {
+                id: 'act_11',
+                start: '10:00',
+                end: '11:30',
+                kept: true,
+                text: '관심 채용 공고 3곳 JD 분석',
+                reason: '',
+                linkedEntryId: 'ent_11'
+              }
+            ]
+          },
+          [d2]: {
+            habitStatus: {
+              hab_1: { done: true, easy: false },
+              hab_2: { done: false, easy: false },
+              hab_3: { done: true, easy: true }
+            },
+            entries: [
+              {
+                id: 'ent_21',
+                type: 'task',
+                text: '모노크롬 UI 컬러 토큰 정리',
+                status: 'done',
+                tag: '#아이디어',
+                place: '집',
+                memo: '유채색 0% 규칙 확정',
+                planStart: '15:00',
+                planEnd: '16:30'
+              },
+              {
+                id: 'ent_22',
+                type: 'event',
+                text: '선배와 커리어 커피챗',
+                status: 'open',
+                tag: '#이직',
+                place: '성수동',
+                memo: '이직 타이밍 및 포트폴리오 스토리텔링 조언'
+              },
+              {
+                id: 'ent_23',
+                type: 'task',
+                text: '불필요한 구독 서비스 해지',
+                status: 'done',
+                tag: '',
+                place: '',
+                memo: ''
+              }
+            ],
+            actuals: [
+              {
+                id: 'act_21',
+                start: '15:00',
+                end: '16:30',
+                kept: true,
+                text: '모노크롬 UI 컬러 토큰 정리',
+                reason: '',
+                linkedEntryId: 'ent_21'
+              }
+            ]
+          },
+          [d3]: {
+            habitStatus: {
+              hab_1: { done: false, easy: false },
+              hab_2: { done: true, easy: true },
+              hab_3: { done: true, easy: false }
+            },
+            entries: [
+              {
+                id: 'ent_31',
+                type: 'task',
+                text: '그립·더 시스템 핵심 원칙 1페이지 요약',
+                status: 'done',
+                tag: '#아이디어',
+                place: '',
+                memo: '',
+                planStart: '20:00',
+                planEnd: '21:00'
+              },
+              {
+                id: 'ent_32',
+                type: 'note',
+                text: '목표가 행동으로 이어지려면 주간 회고에서 방치된 목표가 바로 눈에 띄어야 한다',
+                status: 'open',
+                tag: '#아이디어',
+                place: '',
+                memo: ''
+              }
+            ],
+            actuals: [
+              {
+                id: 'act_31',
+                start: '20:00',
+                end: '21:00',
+                kept: false,
+                text: '유튜브 시청 후 30분만 작업',
+                reason: '저녁 식사 후 피로로 시작이 늦어짐',
+                linkedEntryId: 'ent_31'
+              }
+            ]
+          },
+          [d8]: {
+            habitStatus: {
+              hab_1: { done: true, easy: false },
+              hab_2: { done: true, easy: false },
+              hab_3: { done: false, easy: false }
+            },
+            entries: [
+              {
+                id: 'ent_81',
+                type: 'event',
+                text: '지난 주 월간 목표 초안 세팅',
+                status: 'open',
+                tag: '#이직',
+                place: '',
+                memo: ''
+              },
+              {
+                id: 'ent_82',
+                type: 'note',
+                text: '기록은 단순할수록 오래간다',
+                status: 'open',
+                tag: '#독서',
+                place: '',
+                memo: ''
+              }
+            ],
+            actuals: []
+          }
+        },
+        inbox: {
+          waiting: [
+            {
+              id: 'wait_1',
+              text: '링크드인 프로필 영문 경력 업데이트',
+              tag: '#이직',
+              place: '',
+              memo: '최근 프로젝트 2건 추가',
+              fromDate: ''
+            },
+            {
+              id: 'wait_2',
+              text: '건강검진 예약하기',
+              tag: '#건강',
+              place: '강남 검진센터',
+              memo: '평일 오전 위주로 확인',
+              fromDate: ''
+            }
+          ],
+          lifeNotes: [
+            {
+              id: 'life_1',
+              text: '제주도 한 달 살며 사이드 프로젝트 집중 개발하기',
+              tag: '#아이디어',
+              place: '제주',
+              memo: ''
+            }
+          ]
+        },
+        weeklyReflections: {
+          [getWeekMonday(d0)]: '계획을 빡빡하게 채우기보다, 핵심 목표 1~2개 블록을 먼저 지키는 날에 만족도가 훨씬 높았다.'
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return createInitialState();
+        if (!Array.isArray(parsed.goals)) parsed.goals = [];
+        if (!Array.isArray(parsed.habits)) parsed.habits = [];
+        if (!parsed.days || typeof parsed.days !== 'object') parsed.days = {};
+        if (!parsed.inbox || typeof parsed.inbox !== 'object') {
+          parsed.inbox = { waiting: [], lifeNotes: [] };
+        }
+        if (!Array.isArray(parsed.inbox.waiting)) parsed.inbox.waiting = [];
+        if (!Array.isArray(parsed.inbox.lifeNotes)) parsed.inbox.lifeNotes = [];
+        if (!parsed.weeklyReflections || typeof parsed.weeklyReflections !== 'object') {
+          parsed.weeklyReflections = {};
+        }
+        return parsed;
+      } catch (err) {
+        return createInitialState();
+      }
+    }
+
+    let state = loadState();
+
+    // Runtime UI State (non-persistent view toggles)
+    const ui = {
+      activeTab: 'today',       // 'today' | 'schedule' | 'inbox' | 'review'
+      selectedDate: getTodayStr(),
+      todayViewMode: 'day',     // 'day' | 'feed'
+      inboxSubTab: 'waiting',   // 'waiting' | 'life' | 'archive'
+      inputBullet: 'task',      // 'task' | 'event' | 'note'
+      inputTag: '',
+      inboxInputTag: '',
+      // Global collapsible accordions
+      sections: {
+        yesterday: true,
+        habits: true,
+        dailyLog: true,
+        scheduleGrid: true,
+        unscheduled: false,
+        lifeNotes: true
+      },
+      // Feed (이어보기) & Archive (모아보기) 2-button filters
+      feedFilter: {
+        bullet: 'all',          // all | open | done | migrated | event | note | canceled
+        tag: 'all',             // all | #... | none
+        search: '',
+        openDrawer: null        // null | 'bullet' | 'tag'
+      },
+      archiveFilter: {
+        bullet: 'all',
+        tag: 'all',
+        search: '',
+        openDrawer: null
+      },
+      // Flat collapsible state for Month / Week / Day in 이어보기 & Week in 기록 요약
+      feedCollapsed: {},        // key -> true (collapsed). Default open for recent items
+      reviewLogCollapsed: {},   // weekKey -> true
+      // Weekly Review 5 sections (DEFAULT COLLAPSED)
+      reviewOpen: {
+        energy: false,
+        schedule: false,
+        habits: false,
+        incomplete: false,
+        summary: false
+      },
+      energyMode: 'time',       // 'time' | 'count'
+      energyExpandedGoal: null, // goal.tag | '__other__' | null
+      scheduleEvalFilter: 'all',// 'all' | 'kept' | 'disrupted'
+      goalCardExpanded: {},     // goalId -> boolean
+      calendarYm: getTodayStr().slice(0, 7),
+      saveBadge: '저장됨'
+    };
+
+    let saveTimer = null;
+    function saveState() {
+      try {
+        state.lastSavedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        ui.saveBadge = '저장됨';
+        const badgeEl = document.getElementById('save-status-badge');
+        if (badgeEl) badgeEl.textContent = '● 저장됨';
+      } catch (err) {
+        showToast('저장 공간이 부족해 저장에 실패했습니다.');
+      }
+    }
+
+    function getDayData(dateStr) {
+      if (!state.days[dateStr] || typeof state.days[dateStr] !== 'object') {
+        state.days[dateStr] = { habitStatus: {}, entries: [], actuals: [] };
+      }
+      const d = state.days[dateStr];
+      if (!d.habitStatus || typeof d.habitStatus !== 'object') d.habitStatus = {};
+      if (!Array.isArray(d.entries)) d.entries = [];
+      if (!Array.isArray(d.actuals)) d.actuals = [];
+      return d;
+    }
+
+    function getAllTags() {
+      const set = new Set();
+      state.goals.forEach(g => { if (g.tag) set.add(g.tag); });
+      state.habits.forEach(h => { if (h.tag) set.add(h.tag); });
+      Object.values(state.days).forEach(day => {
+        (day.entries || []).forEach(e => { if (e.tag) set.add(e.tag); });
+      });
+      state.inbox.waiting.forEach(w => { if (w.tag) set.add(w.tag); });
+      state.inbox.lifeNotes.forEach(n => { if (n.tag) set.add(n.tag); });
+      return Array.from(set);
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    // Midnight rollover watcher: if user keeps app open past midnight, refresh today smoothly
+    let lastKnownRealToday = getTodayStr();
+    setInterval(() => {
+      const nowToday = getTodayStr();
+      if (nowToday !== lastKnownRealToday) {
+        const wasOnOldToday = ui.selectedDate === lastKnownRealToday;
+        lastKnownRealToday = nowToday;
+        if (wasOnOldToday) {
+          ui.selectedDate = nowToday;
+          render();
+        }
+      }
+    }, 30000);
+
+    /* =========================================================================
+       3. SVG ICONS (100% MONOCHROME)
+       ========================================================================= */
+    const ICONS = {
+      chevron: (open) => `
+        <svg class="w-4 h-4 text-[#777777] chevron-icon ${open ? 'chevron-open' : ''}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 7.5L10 12.5L15 7.5" />
+        </svg>`,
+      send: `
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
+        </svg>`,
+      pin: `
+        <svg class="w-3 h-3 text-[#8C8C8C] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M10 17.5s5-4.4 5-8.5a5 5 0 10-10 0c0 4.1 5 8.5 5 8.5z"/>
+          <circle cx="10" cy="9" r="1.6"/>
+        </svg>`,
+      memo: `
+        <svg class="w-3 h-3 text-[#8C8C8C] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4.5 6h11M4.5 10h11M4.5 14h7"/>
+        </svg>`,
+      dots: `<span class="text-[#777777] text-sm tracking-tighter leading-none">⋯</span>`,
+      plus: `
+        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M10 4v12M4 10h12"/>
+        </svg>`
+    };
+
+    function getBulletDisplay(entry) {
+      if (entry.type === 'event') return { char: '○', cls: 'text-[#111111]' };
+      if (entry.type === 'note') return { char: '–', cls: 'text-[#666666]' };
+      if (entry.status === 'done') return { char: '×', cls: 'text-[#8C8C8C]' };
+      if (entry.status === 'migrated') return { char: '>', cls: 'text-[#8C8C8C]' };
+      if (entry.status === 'canceled') return { char: '•', cls: 'text-[#BDBDBD]' };
+      return { char: '•', cls: 'text-[#111111]' };
+    }
+
+    function matchesBulletFilter(entry, filterVal) {
+      if (filterVal === 'all') return true;
+      if (filterVal === 'event') return entry.type === 'event';
+      if (filterVal === 'note') return entry.type === 'note';
+      if (entry.type !== 'task') return false;
+      return (entry.status || 'open') === filterVal;
+    }
+
+    function matchesTagFilter(tag, filterVal) {
+      if (filterVal === 'all') return true;
+      if (filterVal === 'none') return !tag;
+      return tag === filterVal;
+    }
+
+    const BULLET_FILTER_LABELS = {
+      all: '불렛',
+      open: '• 할 일',
+      done: '× 완료',
+      migrated: '> 넘김',
+      event: '○ 사건',
+      note: '– 메모',
+      canceled: '취소선'
+    };
+
+    /* =========================================================================
+       4. CORE RENDER PIPELINE
+       ========================================================================= */
+    function render() {
+      renderHeader();
+      renderMain();
+      renderBottomBar();
+      renderNav();
+    }
+
+    function switchTab(tab) {
+      ui.activeTab = tab;
+      ui.feedFilter.openDrawer = null;
+      ui.archiveFilter.openDrawer = null;
+      render();
+      const main = document.getElementById('app-main');
+      if (main) main.scrollTop = 0;
+    }
+
+    function shiftSelectedDate(delta) {
+      ui.selectedDate = addDays(ui.selectedDate, delta);
+      render();
+    }
+
+    function jumpToDate(dateStr, switchToToday) {
+      ui.selectedDate = dateStr;
+      if (switchToToday) {
+        ui.activeTab = 'today';
+        ui.todayViewMode = 'day';
+      }
+      closeModal();
+      render();
+    }
+
+    function setTodayViewMode(mode) {
+      ui.todayViewMode = mode;
+      ui.feedFilter.openDrawer = null;
+      render();
+    }
+
+    function toggleSection(key) {
+      ui.sections[key] = !ui.sections[key];
+      render();
+    }
+
+    function toggleReviewSection(key) {
+      ui.reviewOpen[key] = !ui.reviewOpen[key];
+      render();
+    }
+
+    /* -------------------------------------------------------------------------
+       4A. HEADER RENDERER (NO brackets, NO "시간표" word on schedule header)
+       ------------------------------------------------------------------------- */
+    function renderHeader() {
+      const header = document.getElementById('app-header');
+      const realToday = getTodayStr();
+      const isNotToday = ui.selectedDate !== realToday;
+
+      const rightTools = `
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="save-status-badge" class="text-[10px] text-[#8C8C8C] hidden sm:inline">● ${ui.saveBadge}</span>
+          <button onclick="openDataModal()" class="px-2.5 py-1.5 text-[11px] font-medium text-[#333333] border border-[#E0E0E0] rounded-lg bg-white hover:bg-[#F5F5F5] active:scale-95 transition">
+            데이터
+          </button>
+        </div>
+      `;
+
+      if (ui.activeTab === 'today') {
+        const modeToggle = `
+          <div class="inline-flex items-center bg-[#F2F2F2] p-0.5 rounded-lg border border-[#E6E6E6]">
+            <button onclick="setTodayViewMode('day')" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition ${ui.todayViewMode === 'day' ? 'bg-[#111111] text-white' : 'text-[#666666]'}">
+              하루
+            </button>
+            <button onclick="setTodayViewMode('feed')" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition ${ui.todayViewMode === 'feed' ? 'bg-[#111111] text-white' : 'text-[#666666]'}">
+              이어보기
+            </button>
+          </div>
+        `;
+
+        if (ui.todayViewMode === 'feed') {
+          header.innerHTML = `
+            <div class="px-4 h-13 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${modeToggle}
+                <span class="text-xs font-semibold text-[#555555]">누적 기록</span>
+              </div>
+              ${rightTools}
+            </div>
+          `;
+          return;
+        }
+
+        header.innerHTML = `
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1 min-w-0">
+              <button onclick="shiftSelectedDate(-1)" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#F2F2F2] text-[#333333] text-sm" aria-label="이전 날">‹</button>
+              <button onclick="openCalendarModal()" class="px-1.5 py-1 rounded-lg hover:bg-[#F2F2F2] text-[15px] font-bold tracking-tight text-[#111111] whitespace-nowrap">
+                ${formatShortDate(ui.selectedDate)}
+              </button>
+              <button onclick="shiftSelectedDate(1)" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#F2F2F2] text-[#333333] text-sm" aria-label="다음 날">›</button>
+              ${isNotToday ? `<button onclick="jumpToDate('${realToday}', false)" class="ml-0.5 px-2 py-0.5 text-[10px] font-semibold bg-[#111111] text-white rounded-md">오늘</button>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${modeToggle}
+              <button onclick="openDataModal()" class="px-2 py-1.5 text-[11px] font-medium text-[#333333] border border-[#E0E0E0] rounded-lg bg-white hover:bg-[#F5F5F5]">
+                데이터
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (ui.activeTab === 'schedule') {
+        // Simple date only (NO "시간표" text, NO brackets)
+        header.innerHTML = `
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1">
+              <button onclick="shiftSelectedDate(-1)" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#F2F2F2] text-[#333333] text-sm" aria-label="이전 날">‹</button>
+              <button onclick="openCalendarModal()" class="px-1.5 py-1 rounded-lg hover:bg-[#F2F2F2] text-[16px] font-bold tracking-tight text-[#111111] whitespace-nowrap">
+                ${formatShortDate(ui.selectedDate)}
+              </button>
+              <button onclick="shiftSelectedDate(1)" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#F2F2F2] text-[#333333] text-sm" aria-label="다음 날">›</button>
+              ${isNotToday ? `<button onclick="jumpToDate('${realToday}', false)" class="ml-1 px-2 py-0.5 text-[10px] font-semibold bg-[#111111] text-white rounded-md">오늘</button>` : ''}
+            </div>
+            ${rightTools}
+          </div>
+        `;
+      } else if (ui.activeTab === 'inbox') {
+        header.innerHTML = `
+          <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+            <div class="inline-flex items-center bg-[#F2F2F2] p-0.5 rounded-lg border border-[#E6E6E6]">
+              ${[
+                { id: 'waiting', label: '대기' },
+                { id: 'life', label: '인생' },
+                { id: 'archive', label: '모아보기' }
+              ].map(t => `
+                <button onclick="setInboxSubTab('${t.id}')" class="px-3 py-1 text-xs font-semibold rounded-md transition ${ui.inboxSubTab === t.id ? 'bg-[#111111] text-white' : 'text-[#666666]'}">
+                  ${t.label}
+                </button>
+              `).join('')}
+            </div>
+            ${rightTools}
+          </div>
+        `;
+      } else if (ui.activeTab === 'review') {
+        const weekMon = getWeekMonday(ui.selectedDate);
+        header.innerHTML = `
+          <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="text-[15px] font-bold tracking-tight text-[#111111]">주간 회고</span>
+              <span class="text-[11px] text-[#777777]">${formatWeekLabel(weekMon)}</span>
+            </div>
+            ${rightTools}
+          </div>
+        `;
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       4B. MAIN VIEW DISPATCHER
+       ------------------------------------------------------------------------- */
+    function renderMain() {
+      const main = document.getElementById('app-main');
+      if (ui.activeTab === 'today') {
+        main.innerHTML = ui.todayViewMode === 'day' ? renderTodaySingleDayView() : renderTodayFeedView();
+      } else if (ui.activeTab === 'schedule') {
+        main.innerHTML = renderScheduleTab();
+        attachScheduleDragListeners();
+      } else if (ui.activeTab === 'inbox') {
+        main.innerHTML = renderInboxTab();
+      } else if (ui.activeTab === 'review') {
+        main.innerHTML = renderReviewTab();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       5. TAB 1: 오늘 (SINGLE DAY + CONTINUOUS FEED)
+       ------------------------------------------------------------------------- */
+    function renderDailyLogRow(entry, dateStr) {
+      const b = getBulletDisplay(entry);
+      const isStruck = entry.type === 'task' && (entry.status === 'done' || entry.status === 'canceled');
+      const isMuted = entry.type === 'task' && (entry.status === 'done' || entry.status === 'migrated' || entry.status === 'canceled');
+      const hasDetail = Boolean(entry.place || entry.memo);
+
+      return `
+        <div class="flex items-center gap-1.5 py-1.5 px-1 rounded-lg hover:bg-[#F8F8F8] transition group">
+          <button
+            onclick="cycleEntrySymbol('${dateStr}', '${entry.id}')"
+            class="bullet-btn ${b.cls}"
+            title="상태 전환 (• → × → > → •)"
+          >${b.char}</button>
+          <button
+            onclick="openEntryEditModal('${dateStr}', '${entry.id}')"
+            class="flex-1 min-w-0 text-left flex items-center gap-1.5 py-0.5"
+          >
+            <span class="text-[14px] leading-snug truncate ${isStruck ? 'line-through' : ''} ${isMuted ? 'text-[#999999]' : 'text-[#111111]'}">
+              ${escapeHtml(entry.text)}
+            </span>
+            ${entry.place ? ICONS.pin : ''}
+            ${entry.memo ? ICONS.memo : ''}
+          </button>
+          ${entry.tag ? `<span class="text-[11px] font-medium text-[#666666] bg-[#F2F2F2] px-1.5 py-0.5 rounded-md shrink-0">${escapeHtml(entry.tag)}</span>` : ''}
+          <button
+            onclick="openEntryMenuModal('${dateStr}', '${entry.id}')"
+            class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#EAEAEA] shrink-0"
+            aria-label="메뉴"
+          >${ICONS.dots}</button>
+        </div>
+      `;
+    }
+
+    function renderHabitRow(habit, dateStr) {
+      const day = getDayData(dateStr);
+      const st = day.habitStatus[habit.id] || { done: false, easy: false };
+      const displayTitle = st.easy && habit.easyTitle ? habit.easyTitle : habit.title;
+
+      return `
+        <div class="flex items-center gap-1.5 py-1.5 px-1 rounded-lg hover:bg-[#F8F8F8] transition">
+          <button
+            onclick="toggleHabitDone('${dateStr}', '${habit.id}')"
+            class="bullet-btn ${st.done ? 'text-[#8C8C8C]' : 'text-[#111111]'}"
+            title="완료 전환"
+          >${st.done ? '×' : '•'}</button>
+          <button
+            onclick="openHabitEditModal('${habit.id}')"
+            class="flex-1 min-w-0 text-left flex items-center gap-1.5 py-0.5"
+          >
+            <span class="text-[14px] leading-snug truncate ${st.done ? 'line-through text-[#999999]' : 'text-[#111111]'}">
+              ${escapeHtml(displayTitle)}
+            </span>
+            ${st.easy ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#EAEAEA] text-[#444444] font-medium shrink-0">쉽게</span>` : ''}
+            ${habit.place ? ICONS.pin : ''}
+            ${habit.memo ? ICONS.memo : ''}
+          </button>
+          ${habit.tag ? `<span class="text-[11px] font-medium text-[#666666] bg-[#F2F2F2] px-1.5 py-0.5 rounded-md shrink-0">${escapeHtml(habit.tag)}</span>` : ''}
+          <button
+            onclick="openHabitMenuModal('${dateStr}', '${habit.id}')"
+            class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#EAEAEA] shrink-0"
+            aria-label="습관 메뉴"
+          >${ICONS.dots}</button>
+        </div>
+      `;
+    }
+
+    function renderTodaySingleDayView() {
+      const dateStr = ui.selectedDate;
+      const day = getDayData(dateStr);
+      const yestStr = addDays(dateStr, -1);
+      const yestDay = state.days[yestStr];
+      const yestOpenTasks = yestDay ? (yestDay.entries || []).filter(e => e.type === 'task' && e.status === 'open') : [];
+
+      const habitDoneCount = state.habits.filter(h => day.habitStatus[h.id]?.done).length;
+      const tasks = day.entries.filter(e => e.type === 'task' && e.status !== 'canceled');
+      const tasksDone = tasks.filter(e => e.status === 'done').length;
+
+      // 1. Yesterday incomplete banner (collapsible)
+      const yesterdayHtml = yestOpenTasks.length > 0 ? `
+        <section class="border border-[#E2E2E2] rounded-xl bg-white/90 overflow-hidden">
+          <button onclick="toggleSection('yesterday')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-[#FAFAFA]">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-[#111111]">어제 못 한 일</span>
+              <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#111111] text-white">${yestOpenTasks.length}</span>
+            </div>
+            ${ICONS.chevron(ui.sections.yesterday)}
+          </button>
+          ${ui.sections.yesterday ? `
+            <div class="px-3 pb-3 pt-1 border-t border-[#F0F0F0] space-y-2">
+              ${yestOpenTasks.map(item => `
+                <div class="flex items-center justify-between gap-2 text-[13px]">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-[#777777] font-bold">•</span>
+                    <span class="truncate text-[#333333]">${escapeHtml(item.text)}</span>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="pullYesterdayTask('${yestStr}', '${item.id}', 'today')" class="px-2 py-1 text-[11px] font-semibold bg-[#111111] text-white rounded-md">오늘로</button>
+                    <button onclick="pullYesterdayTask('${yestStr}', '${item.id}', 'waiting')" class="px-2 py-1 text-[11px] font-medium border border-[#D4D4D4] text-[#444444] rounded-md bg-white">> 대기</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </section>
+      ` : '';
+
+      // 2. Daily Habits (same 1-line layout as Daily Log, collapsible)
+      const habitsHtml = `
+        <section class="border border-[#E6E6E6] rounded-xl bg-white/92 overflow-hidden">
+          <div class="px-3.5 py-2.5 flex items-center justify-between">
+            <button onclick="toggleSection('habits')" class="flex-1 flex items-center gap-2 text-left">
+              <span class="text-xs font-bold tracking-wide text-[#111111]">매일 하기</span>
+              <span class="text-[11px] font-medium text-[#777777]">${habitDoneCount}/${state.habits.length}</span>
+            </button>
+            <div class="flex items-center gap-1">
+              <button onclick="openHabitEditModal(null)" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#EFEFEF] text-[#111111]" title="매일 하기 추가">
+                ${ICONS.plus}
+              </button>
+              <button onclick="toggleSection('habits')" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#EFEFEF]">
+                ${ICONS.chevron(ui.sections.habits)}
+              </button>
+            </div>
+          </div>
+          ${ui.sections.habits ? `
+            <div class="px-2.5 pb-2.5 pt-1 border-t border-[#F2F2F2]">
+              ${state.habits.length === 0
+                ? `<p class="text-xs text-[#999999] py-2 px-1">등록된 습관이 없습니다. 우측 + 버튼으로 추가해 보세요.</p>`
+                : state.habits.map(h => renderHabitRow(h, dateStr)).join('')
+              }
+            </div>
+          ` : ''}
+        </section>
+      `;
+
+      // 3. Daily Log (collapsible, minimal 1-line)
+      const dailyLogHtml = `
+        <section class="border border-[#E6E6E6] rounded-xl bg-white/92 overflow-hidden">
+          <button onclick="toggleSection('dailyLog')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-[#FAFAFA]">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold tracking-wide text-[#111111]">데일리 로그</span>
+              <span class="text-[11px] font-medium text-[#777777]">× ${tasksDone}/${tasks.length} · 총 ${day.entries.length}</span>
+            </div>
+            ${ICONS.chevron(ui.sections.dailyLog)}
+          </button>
+          ${ui.sections.dailyLog ? `
+            <div class="px-2.5 pb-3 pt-1 border-t border-[#F2F2F2]">
+              ${day.entries.length === 0
+                ? `<p class="text-xs text-[#999999] py-4 px-1 text-center">아래 입력창에서 • 할 일, ○ 사건, – 메모를 남겨 보세요.</p>`
+                : day.entries.map(e => renderDailyLogRow(e, dateStr)).join('')
+              }
+            </div>
+          ` : ''}
+        </section>
+      `;
+
+      return `
+        <div class="p-3.5 space-y-3 pb-6">
+          ${yesterdayHtml}
+          ${habitsHtml}
+          ${dailyLogHtml}
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       5B. CONTINUOUS FEED VIEW (이어보기): 2-Button Filter + Flat Month/Week/Day Toggles
+       ------------------------------------------------------------------------- */
+    function renderTwoButtonFilterBar(scope) {
+      const f = scope === 'feed' ? ui.feedFilter : ui.archiveFilter;
+      const tags = getAllTags();
+      const bulletLabel = BULLET_FILTER_LABELS[f.bullet] || '불렛';
+      const tagLabel = f.tag === 'all' ? '태그' : (f.tag === 'none' ? '태그 없음' : f.tag);
+      const hasActive = f.bullet !== 'all' || f.tag !== 'all' || Boolean(f.search.trim());
+
+      return `
+        <div class="sticky top-0 z-10 paper-bar border-b border-[#E6E6E6] px-3.5 py-2.5 space-y-2">
+          <div class="flex items-center gap-1.5">
+            <!-- Filter Button 1: Bullet -->
+            <button onclick="toggleFilterDrawer('${scope}', 'bullet')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border flex items-center gap-1 transition ${f.bullet !== 'all' || f.openDrawer === 'bullet' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#333333] border-[#DCDCDC]'}">
+              <span>${escapeHtml(bulletLabel)}</span>
+              <span class="text-[10px] opacity-80">▾</span>
+            </button>
+            <!-- Filter Button 2: Tag -->
+            <button onclick="toggleFilterDrawer('${scope}', 'tag')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border flex items-center gap-1 transition ${f.tag !== 'all' || f.openDrawer === 'tag' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#333333] border-[#DCDCDC]'}">
+              <span>${escapeHtml(tagLabel)}</span>
+              <span class="text-[10px] opacity-80">▾</span>
+            </button>
+            <input
+              type="text"
+              value="${escapeHtml(f.search)}"
+              oninput="updateFilterSearch('${scope}', this.value)"
+              placeholder="검색"
+              class="flex-1 min-w-0 px-2.5 py-1.5 text-xs bg-[#F5F5F5] border border-transparent focus:border-[#111111] focus:bg-white rounded-lg outline-none"
+            />
+            ${hasActive ? `<button onclick="resetFilters('${scope}')" class="text-[11px] font-medium text-[#666666] px-1.5 py-1 hover:text-[#111111] shrink-0">초기화</button>` : ''}
+          </div>
+
+          ${f.openDrawer === 'bullet' ? `
+            <div class="pt-1 pb-0.5 flex flex-wrap gap-1.5 border-t border-[#F0F0F0]">
+              ${[
+                { v: 'all', l: '전체' },
+                { v: 'open', l: '• 할 일' },
+                { v: 'done', l: '× 완료' },
+                { v: 'migrated', l: '> 넘김' },
+                { v: 'event', l: '○ 사건' },
+                { v: 'note', l: '– 메모' },
+                { v: 'canceled', l: '취소선' }
+              ].map(opt => `
+                <button onclick="selectFilterValue('${scope}', 'bullet', '${opt.v}')" class="px-2.5 py-1 rounded-md text-xs font-medium border ${f.bullet === opt.v ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#444444] border-[#E0E0E0]'}">
+                  ${opt.l}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${f.openDrawer === 'tag' ? `
+            <div class="pt-1 pb-0.5 flex flex-wrap gap-1.5 border-t border-[#F0F0F0]">
+              <button onclick="selectFilterValue('${scope}', 'tag', 'all')" class="px-2.5 py-1 rounded-md text-xs font-medium border ${f.tag === 'all' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#444444] border-[#E0E0E0]'}">전체</button>
+              ${tags.map(t => `
+                <button onclick="selectFilterValue('${scope}', 'tag', '${encodeURIComponent(t)}', true)" class="px-2.5 py-1 rounded-md text-xs font-medium border ${f.tag === t ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#444444] border-[#E0E0E0]'}">
+                  ${escapeHtml(t)}
+                </button>
+              `).join('')}
+              <button onclick="selectFilterValue('${scope}', 'tag', 'none')" class="px-2.5 py-1 rounded-md text-xs font-medium border ${f.tag === 'none' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#444444] border-[#E0E0E0]'}">태그 없음</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function toggleFilterDrawer(scope, drawer) {
+      const f = scope === 'feed' ? ui.feedFilter : ui.archiveFilter;
+      f.openDrawer = f.openDrawer === drawer ? null : drawer;
+      renderMain();
+    }
+
+    function selectFilterValue(scope, field, value, isEncoded) {
+      const f = scope === 'feed' ? ui.feedFilter : ui.archiveFilter;
+      f[field] = isEncoded ? decodeURIComponent(value) : value;
+      f.openDrawer = null;
+      renderMain();
+    }
+
+    function updateFilterSearch(scope, val) {
+      const f = scope === 'feed' ? ui.feedFilter : ui.archiveFilter;
+      f.search = val;
+      // Re-render list smoothly while preserving input focus
+      const containerId = scope === 'feed' ? 'feed-list-container' : 'archive-list-container';
+      const el = document.getElementById(containerId);
+      if (el) {
+        el.innerHTML = scope === 'feed' ? renderFeedGroupedList() : renderArchiveList();
+      } else {
+        renderMain();
+      }
+    }
+
+    function resetFilters(scope) {
+      const f = scope === 'feed' ? ui.feedFilter : ui.archiveFilter;
+      f.bullet = 'all';
+      f.tag = 'all';
+      f.search = '';
+      f.openDrawer = null;
+      renderMain();
+    }
+
+    function toggleFeedCollapse(key) {
+      ui.feedCollapsed[key] = !ui.feedCollapsed[key];
+      renderMain();
+    }
+
+    function renderFeedGroupedList() {
+      const f = ui.feedFilter;
+      const kw = f.search.trim().toLowerCase();
+
+      // Collect all dates sorted newest first
+      const dateKeys = Object.keys(state.days).sort((a, b) => b.localeCompare(a));
+
+      // Group: Month -> Week -> Day (FLAT layout, zero stair-step indent)
+      const monthsMap = new Map();
+      let totalMatched = 0;
+
+      dateKeys.forEach(dateStr => {
+        const day = state.days[dateStr];
+        const matched = (day.entries || []).filter(entry => {
+          if (!matchesBulletFilter(entry, f.bullet)) return false;
+          if (!matchesTagFilter(entry.tag, f.tag)) return false;
+          if (kw) {
+            const hay = `${entry.text} ${entry.tag || ''} ${entry.place || ''} ${entry.memo || ''}`.toLowerCase();
+            if (!hay.includes(kw)) return false;
+          }
+          return true;
+        });
+        if (matched.length === 0) return;
+
+        totalMatched += matched.length;
+        const ym = dateStr.slice(0, 7);
+        const weekKey = getWeekMonday(dateStr);
+
+        if (!monthsMap.has(ym)) monthsMap.set(ym, new Map());
+        const weeksMap = monthsMap.get(ym);
+        if (!weeksMap.has(weekKey)) weeksMap.set(weekKey, []);
+        weeksMap.get(weekKey).push({ dateStr, entries: matched });
+      });
+
+      if (totalMatched === 0) {
+        return `<div class="py-12 text-center text-xs text-[#8C8C8C]">조건에 맞는 누적 기록이 없습니다.</div>`;
+      }
+
+      let html = `<div class="px-3.5 py-2 text-[11px] text-[#777777] border-b border-[#EFEFEF] bg-white/80">총 ${totalMatched}건의 기록</div>`;
+
+      // Flat stacked hierarchy: all borders/headers aligned cleanly to the exact same left edge!
+      monthsMap.forEach((weeksMap, ym) => {
+        const mKey = 'm_' + ym;
+        const mOpen = !ui.feedCollapsed[mKey];
+        let monthCount = 0;
+        weeksMap.forEach(daysArr => daysArr.forEach(d => { monthCount += d.entries.length; }));
+
+        html += `
+          <div class="border-b border-[#DCDCDC] bg-white/95">
+            <!-- Month Header (Flat) -->
+            <button onclick="toggleFeedCollapse('${mKey}')" class="w-full px-4 py-2.5 flex items-center justify-between bg-[#F4F4F4] hover:bg-[#ECECEC] text-left">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-[#111111]">${formatMonthLabel(ym)}</span>
+                <span class="text-[11px] text-[#666666]">${monthCount}건</span>
+              </div>
+              ${ICONS.chevron(mOpen)}
+            </button>
+        `;
+
+        if (mOpen) {
+          weeksMap.forEach((daysArr, weekKey) => {
+            const wKey = 'w_' + ym + '_' + weekKey;
+            const wOpen = !ui.feedCollapsed[wKey];
+            const weekCount = daysArr.reduce((acc, d) => acc + d.entries.length, 0);
+
+            html += `
+              <div class="border-t border-[#E6E6E6]">
+                <!-- Week Header (Flat, zero left indent) -->
+                <button onclick="toggleFeedCollapse('${wKey}')" class="w-full px-4 py-2 flex items-center justify-between bg-[#FAFAFA] hover:bg-[#F2F2F2] text-left">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[12px] font-semibold text-[#333333]">${formatWeekLabel(weekKey)}</span>
+                    <span class="text-[11px] text-[#888888]">${weekCount}</span>
+                  </div>
+                  ${ICONS.chevron(wOpen)}
+                </button>
+            `;
+
+            if (wOpen) {
+              daysArr.forEach(({ dateStr, entries }) => {
+                const dKey = 'd_' + dateStr;
+                const dOpen = !ui.feedCollapsed[dKey];
+
+                html += `
+                  <div class="border-t border-[#F0F0F0]">
+                    <!-- Day Header (Flat, zero left indent) -->
+                    <div class="px-4 py-2 flex items-center justify-between bg-white">
+                      <button onclick="toggleFeedCollapse('${dKey}')" class="flex-1 flex items-center gap-2 text-left">
+                        <span class="text-[13px] font-bold text-[#111111]">${formatShortDate(dateStr)}</span>
+                        <span class="text-[11px] text-[#8C8C8C]">${entries.length}</span>
+                      </button>
+                      <div class="flex items-center gap-2">
+                        <button onclick="jumpToDate('${dateStr}', true)" class="text-[11px] font-medium text-[#555555] hover:text-[#111111] px-2 py-0.5 rounded border border-[#E2E2E2]">해당 날로 →</button>
+                        <button onclick="toggleFeedCollapse('${dKey}')" class="p-0.5">${ICONS.chevron(dOpen)}</button>
+                      </div>
+                    </div>
+                    ${dOpen ? `
+                      <div class="px-3 pb-2.5 bg-white">
+                        ${entries.map(e => renderDailyLogRow(e, dateStr)).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              });
+            }
+
+            html += `</div>`;
+          });
+        }
+
+        html += `</div>`;
+      });
+
+      return html;
+    }
+
+    function renderTodayFeedView() {
+      return `
+        <div class="pb-6">
+          ${renderTwoButtonFilterBar('feed')}
+          <div id="feed-list-container">
+            ${renderFeedGroupedList()}
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       6. TAB 2: 시간표 (2-COLUMN PROPORTIONAL BLOCKS + 5-MIN DRAG & RESIZE)
+       ------------------------------------------------------------------------- */
+    function renderScheduleTab() {
+      const dateStr = ui.selectedDate;
+      const day = getDayData(dateStr);
+      const totalMinutes = (END_HOUR - START_HOUR) * 60;
+      const gridHeight = totalMinutes * PX_PER_MIN;
+
+      // Planned tasks (entries with planStart & planEnd, not canceled)
+      const plannedEntries = day.entries.filter(e => e.planStart && e.planEnd && e.status !== 'canceled');
+      const unscheduledTasks = day.entries.filter(e => e.type === 'task' && e.status === 'open' && (!e.planStart || !e.planEnd));
+
+      const hours = [];
+      for (let h = START_HOUR; h < END_HOUR; h++) hours.push(h);
+
+      const gridLinesHtml = (colType) => hours.map((h, idx) => {
+        const top = idx * 60 * PX_PER_MIN;
+        const startStr = `${pad2(h)}:00`;
+        const halfStr = `${pad2(h)}:30`;
+        return `
+          <div class="absolute left-0 right-0 border-t border-[#EBEBEB]" style="top:${top}px; height:30px;"
+               onclick="onEmptySlotClick('${colType}', '${startStr}')"></div>
+          <div class="absolute left-0 right-0 border-t border-dashed border-[#F3F3F3]" style="top:${top + 30}px; height:30px;"
+               onclick="onEmptySlotClick('${colType}', '${halfStr}')"></div>
+        `;
+      }).join('');
+
+      const planBlocksHtml = plannedEntries.map(entry => {
+        const sMin = Math.max(START_HOUR * 60, timeToMin(entry.planStart));
+        const eMin = Math.min(END_HOUR * 60, Math.max(sMin + MIN_DURATION, timeToMin(entry.planEnd)));
+        const top = (sMin - START_HOUR * 60) * PX_PER_MIN;
+        const height = Math.max(18, (eMin - sMin) * PX_PER_MIN);
+        const isDone = entry.status === 'done';
+
+        return `
+          <div
+            class="time-block border ${isDone ? 'bg-[#F4F4F4] border-[#CCCCCC] text-[#777777]' : 'bg-white border-[#111111] text-[#111111] shadow-xs'}"
+            style="top:${top}px; height:${height}px;"
+            data-col="plan"
+            data-id="${entry.id}"
+            data-start="${sMin}"
+            data-end="${eMin}"
+          >
+            <div class="resize-handle resize-handle-top" data-handle="top">
+              <div class="resize-grip bg-[#111111]"></div>
+            </div>
+            <div class="px-2 py-1.5 h-full flex flex-col justify-between pointer-events-none">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold leading-tight truncate ${isDone ? 'line-through' : ''}">
+                  ${isDone ? '× ' : '• '}${escapeHtml(entry.text)}
+                </div>
+                ${height >= 38 ? `
+                  <div class="text-[10px] text-[#777777] mt-0.5 flex items-center gap-1 truncate">
+                    <span>${entry.planStart}–${entry.planEnd}</span>
+                    ${entry.tag ? `<span>${escapeHtml(entry.tag)}</span>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+            <div class="resize-handle resize-handle-bottom" data-handle="bottom">
+              <div class="resize-grip bg-[#111111]"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const actualBlocksHtml = day.actuals.map(act => {
+        const sMin = Math.max(START_HOUR * 60, timeToMin(act.start));
+        const eMin = Math.min(END_HOUR * 60, Math.max(sMin + MIN_DURATION, timeToMin(act.end)));
+        const top = (sMin - START_HOUR * 60) * PX_PER_MIN;
+        const height = Math.max(18, (eMin - sMin) * PX_PER_MIN);
+
+        return `
+          <div
+            class="time-block border ${act.kept ? 'bg-[#111111] border-[#111111] text-white' : 'bg-hatch border-[#777777] text-[#111111]'}"
+            style="top:${top}px; height:${height}px;"
+            data-col="actual"
+            data-id="${act.id}"
+            data-start="${sMin}"
+            data-end="${eMin}"
+          >
+            <div class="resize-handle resize-handle-top" data-handle="top">
+              <div class="resize-grip ${act.kept ? 'bg-white' : 'bg-[#333333]'}"></div>
+            </div>
+            <div class="px-2 py-1.5 h-full flex flex-col justify-between pointer-events-none">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold leading-tight truncate">
+                  ${act.kept ? '✓ ' : '≠ '}${escapeHtml(act.text)}
+                </div>
+                ${height >= 38 ? `
+                  <div class="text-[10px] ${act.kept ? 'text-[#CCCCCC]' : 'text-[#555555]'} mt-0.5 truncate">
+                    ${act.kept ? `${act.start}–${act.end}` : (act.reason ? escapeHtml(act.reason) : `${act.start}–${act.end}`)}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+            <div class="resize-handle resize-handle-bottom" data-handle="bottom">
+              <div class="resize-grip ${act.kept ? 'bg-white' : 'bg-[#333333]'}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="p-3 space-y-3 pb-6">
+          <section class="border border-[#E6E6E6] rounded-xl bg-white/95 overflow-hidden">
+            <button onclick="toggleSection('scheduleGrid')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left border-b border-[#EFEFEF]">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-[#111111]">계획 · 실제</span>
+                <span class="text-[11px] text-[#777777]">계획 ${plannedEntries.length} · 실제 ${day.actuals.length}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] text-[#8C8C8C]">5분 드래그 조절</span>
+                ${ICONS.chevron(ui.sections.scheduleGrid)}
+              </div>
+            </button>
+
+            ${ui.sections.scheduleGrid ? `
+              <!-- Column Sub-headers -->
+              <div class="grid grid-cols-[42px_1fr_1fr] border-b border-[#E6E6E6] bg-[#FAFAFA] text-[11px] font-semibold text-[#555555]">
+                <div class="py-1.5 text-center border-r border-[#EAEAEA]">시간</div>
+                <div class="py-1.5 text-center border-r border-[#EAEAEA]">계획</div>
+                <div class="py-1.5 text-center">실제</div>
+              </div>
+
+              <!-- Live floating drag indicator -->
+              <div id="drag-live-badge" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-3 py-1 rounded-full bg-[#111111] text-white text-xs font-semibold shadow-lg pointer-events-none"></div>
+
+              <!-- Timeline Grid -->
+              <div id="schedule-timeline" class="grid grid-cols-[42px_1fr_1fr] relative select-none" style="height:${gridHeight}px;">
+                <!-- Hour Axis -->
+                <div class="relative border-r border-[#EAEAEA] bg-[#FCFCFC]">
+                  ${hours.map((h, i) => `
+                    <div class="absolute left-0 right-0 text-center text-[10px] font-medium text-[#8C8C8C] -mt-1.5" style="top:${i * 60 * PX_PER_MIN}px;">
+                      ${pad2(h)}
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Left Column: Plan -->
+                <div class="relative border-r border-[#EAEAEA] bg-white">
+                  ${gridLinesHtml('plan')}
+                  ${planBlocksHtml}
+                </div>
+
+                <!-- Right Column: Actual -->
+                <div class="relative bg-[#FCFCFC]">
+                  ${gridLinesHtml('actual')}
+                  ${actualBlocksHtml}
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      `;
+    }
+
+    // Drag-to-move & Handle-to-resize (5-minute increments, Mouse + Touch unified Pointer Events)
+    function attachScheduleDragListeners() {
+      const timeline = document.getElementById('schedule-timeline');
+      if (!timeline) return;
+
+      const blocks = timeline.querySelectorAll('.time-block');
+      blocks.forEach(block => {
+        block.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          const col = block.dataset.col;
+          const id = block.dataset.id;
+          const origStart = Number(block.dataset.start);
+          const origEnd = Number(block.dataset.end);
+          const duration = origEnd - origStart;
+          const handleEl = e.target.closest('.resize-handle');
+          const mode = handleEl ? handleEl.dataset.handle : 'move'; // 'move' | 'top' | 'bottom'
+
+          const startY = e.clientY;
+          let moved = false;
+          let curStart = origStart;
+          let curEnd = origEnd;
+
+          const badge = document.getElementById('drag-live-badge');
+          try { block.setPointerCapture(e.pointerId); } catch (err) {}
+
+          function onPointerMove(ev) {
+            const dy = ev.clientY - startY;
+            if (!moved && Math.abs(dy) < 5) return;
+            moved = true;
+            block.classList.add('dragging');
+
+            const rawDeltaMin = dy / PX_PER_MIN;
+            const snapDelta = Math.round(rawDeltaMin / SNAP_MINUTES) * SNAP_MINUTES;
+
+            const minBound = START_HOUR * 60;
+            const maxBound = END_HOUR * 60;
+
+            if (mode === 'move') {
+              let ns = origStart + snapDelta;
+              if (ns < minBound) ns = minBound;
+              if (ns + duration > maxBound) ns = maxBound - duration;
+              curStart = ns;
+              curEnd = ns + duration;
+            } else if (mode === 'top') {
+              let ns = origStart + snapDelta;
+              ns = Math.max(minBound, Math.min(origEnd - MIN_DURATION, ns));
+              curStart = ns;
+              curEnd = origEnd;
+            } else if (mode === 'bottom') {
+              let ne = origEnd + snapDelta;
+              ne = Math.min(maxBound, Math.max(origStart + MIN_DURATION, ne));
+              curStart = origStart;
+              curEnd = ne;
+            }
+
+            block.style.top = ((curStart - minBound) * PX_PER_MIN) + 'px';
+            block.style.height = Math.max(18, (curEnd - curStart) * PX_PER_MIN) + 'px';
+
+            if (badge) {
+              badge.classList.remove('hidden');
+              badge.textContent = `${minToTime(curStart)}–${minToTime(curEnd)} · ${formatDurationKo(curEnd - curStart)}`;
+            }
+          }
+
+          function onPointerUp() {
+            block.removeEventListener('pointermove', onPointerMove);
+            block.removeEventListener('pointerup', onPointerUp);
+            block.removeEventListener('pointercancel', onPointerUp);
+            block.classList.remove('dragging');
+            if (badge) badge.classList.add('hidden');
+
+            if (!moved) {
+              // Short tap -> open edit sheet
+              if (col === 'plan') {
+                openPlanBlockModal(ui.selectedDate, id, null);
+              } else {
+                openActualBlockModal(ui.selectedDate, id, null);
+              }
+              return;
+            }
+
+            // Persist updated 5-min snapped times
+            const day = getDayData(ui.selectedDate);
+            if (col === 'plan') {
+              const ent = day.entries.find(x => x.id === id);
+              if (ent) {
+                ent.planStart = minToTime(curStart);
+                ent.planEnd = minToTime(curEnd);
+              }
+            } else {
+              const act = day.actuals.find(x => x.id === id);
+              if (act) {
+                act.start = minToTime(curStart);
+                act.end = minToTime(curEnd);
+              }
+            }
+            saveState();
+            render();
+            showToast(`${minToTime(curStart)}–${minToTime(curEnd)} (${formatDurationKo(curEnd - curStart)})`);
+          }
+
+          block.addEventListener('pointermove', onPointerMove);
+          block.addEventListener('pointerup', onPointerUp);
+          block.addEventListener('pointercancel', onPointerUp);
+        });
+      });
+    }
+
+    function onEmptySlotClick(colType, startTimeStr) {
+      if (colType === 'plan') {
+        openPlanBlockModal(ui.selectedDate, null, startTimeStr);
+      } else {
+        openActualBlockModal(ui.selectedDate, null, startTimeStr);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       7. TAB 3: 할 일함 (대기 | 인생 | 모아보기)
+       ------------------------------------------------------------------------- */
+    function setInboxSubTab(sub) {
+      ui.inboxSubTab = sub;
+      ui.archiveFilter.openDrawer = null;
+      render();
+    }
+
+    function renderInboxTab() {
+      if (ui.inboxSubTab === 'waiting') return renderWaitingInbox();
+      if (ui.inboxSubTab === 'life') return renderLifeGoalsTab();
+      return renderArchiveTab();
+    }
+
+    function renderWaitingInbox() {
+      const list = state.inbox.waiting;
+      return `
+        <div class="p-3.5 space-y-2.5 pb-6">
+          <div class="px-1 flex items-center justify-between">
+            <span class="text-xs font-bold text-[#111111]">대기 중인 일 (${list.length})</span>
+            <span class="text-[11px] text-[#8C8C8C]">오늘로 옮기면 데일리 로그에 등록됩니다</span>
+          </div>
+          <div class="border border-[#E6E6E6] rounded-xl bg-white/95 p-2.5">
+            ${list.length === 0
+              ? `<p class="text-xs text-[#999999] text-center py-6">대기 중인 할 일이 없습니다.</p>`
+              : list.map(item => `
+                <div class="flex items-center gap-1.5 py-1.5 px-1 rounded-lg hover:bg-[#F8F8F8]">
+                  <span class="w-6 text-center text-sm font-bold text-[#777777] shrink-0">${item.fromDate ? '>' : '•'}</span>
+                  <button onclick="openInboxEditModal('waiting', '${item.id}')" class="flex-1 min-w-0 text-left flex items-center gap-1.5 py-0.5">
+                    <span class="text-[14px] text-[#111111] truncate">${escapeHtml(item.text)}</span>
+                    ${item.place ? ICONS.pin : ''}
+                    ${item.memo ? ICONS.memo : ''}
+                  </button>
+                  ${item.tag ? `<span class="text-[11px] text-[#666666] bg-[#F2F2F2] px-1.5 py-0.5 rounded-md shrink-0">${escapeHtml(item.tag)}</span>` : ''}
+                  <button onclick="moveWaitingToToday('${item.id}')" class="px-2 py-1 text-[11px] font-semibold bg-[#111111] text-white rounded-md shrink-0">→ 오늘</button>
+                  <button onclick="openInboxEditModal('waiting', '${item.id}')" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#EAEAEA] shrink-0">${ICONS.dots}</button>
+                </div>
+              `).join('')
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function getGoalEffortSummary(tag) {
+      let doneTasks = [];
+      let openTasks = [];
+      let totalMins = 0;
+
+      Object.entries(state.days).forEach(([dateStr, day]) => {
+        (day.entries || []).forEach(e => {
+          if (e.type !== 'task' || e.status === 'canceled' || e.tag !== tag) return;
+          if (e.status === 'done') {
+            doneTasks.push({ ...e, dateStr });
+            // Invested minutes: check matching kept actual first, else planned duration, else 30m default
+            const keptAct = (day.actuals || []).find(a => a.kept && a.linkedEntryId === e.id);
+            if (keptAct) {
+              totalMins += Math.max(5, timeToMin(keptAct.end) - timeToMin(keptAct.start));
+            } else if (e.planStart && e.planEnd) {
+              totalMins += Math.max(5, timeToMin(e.planEnd) - timeToMin(e.planStart));
+            } else {
+              totalMins += 30;
+            }
+          } else if (e.status === 'open') {
+            openTasks.push({ ...e, dateStr });
+          }
+        });
+      });
+
+      state.inbox.waiting.forEach(w => {
+        if (w.tag === tag) openTasks.push({ ...w, dateStr: '대기' });
+      });
+
+      return { doneTasks, openTasks, totalMins };
+    }
+
+    function renderLifeGoalsTab() {
+      return `
+        <div class="p-3.5 space-y-3.5 pb-6">
+          <!-- Long-term Goals Header -->
+          <div class="flex items-center justify-between px-0.5">
+            <div>
+              <h2 class="text-xs font-bold text-[#111111]">장기 목표 & 태그 (${state.goals.length})</h2>
+              <p class="text-[11px] text-[#777777] mt-0.5">목표에 태그를 세팅하면 과업과 에너지 비중이 자동 연결됩니다</p>
+            </div>
+            <button onclick="openGoalModal(null)" class="px-2.5 py-1.5 text-[11px] font-semibold bg-[#111111] text-white rounded-lg shrink-0">
+              + 목표 · 태그
+            </button>
+          </div>
+
+          <!-- Goal Cards -->
+          <div class="space-y-2.5">
+            ${state.goals.length === 0
+              ? `<div class="border border-dashed border-[#D4D4D4] rounded-xl p-6 text-center text-xs text-[#8C8C8C] bg-white/80">장기 목표와 태그를 추가해 보세요.</div>`
+              : state.goals.map(goal => {
+                const eff = getGoalEffortSummary(goal.tag);
+                const expanded = Boolean(ui.goalCardExpanded[goal.id]);
+                return `
+                  <div class="border border-[#E4E4E4] rounded-xl bg-white/95 overflow-hidden">
+                    <div class="p-3.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <button onclick="toggleGoalCard('${goal.id}')" class="flex-1 text-left min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#111111] text-white">${escapeHtml(goal.tag)}</span>
+                            <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border border-[#DCDCDC] text-[#555555]">${escapeHtml(goal.horizon || '1년')}</span>
+                            <span class="text-[11px] text-[#777777]">× ${eff.doneTasks.length}건 · ${formatDurationKo(eff.totalMins)}</span>
+                          </div>
+                          <div class="text-[14px] font-bold text-[#111111] mt-1.5 leading-snug">${escapeHtml(goal.title)}</div>
+                          ${goal.memo ? `<div class="text-[11px] text-[#777777] mt-1">${escapeHtml(goal.memo)}</div>` : ''}
+                        </button>
+                        <button onclick="openGoalModal('${goal.id}')" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#EFEFEF] shrink-0">${ICONS.dots}</button>
+                      </div>
+
+                      <div class="mt-2.5 pt-2.5 border-t border-[#F2F2F2] flex items-center justify-between gap-2">
+                        <button onclick="openQuickGoalTaskModal('${goal.id}')" class="px-2.5 py-1 text-[11px] font-semibold border border-[#111111] text-[#111111] rounded-lg hover:bg-[#111111] hover:text-white transition">
+                          + 과업 추가
+                        </button>
+                        <button onclick="toggleGoalCard('${goal.id}')" class="text-[11px] text-[#666666] flex items-center gap-1">
+                          <span>과업 보기 (완료 ${eff.doneTasks.length} / 남은 ${eff.openTasks.length})</span>
+                          ${ICONS.chevron(expanded)}
+                        </button>
+                      </div>
+                    </div>
+
+                    ${expanded ? `
+                      <div class="px-3.5 pb-3 pt-2 bg-[#FAFAFA] border-t border-[#EFEFEF] space-y-2 text-xs">
+                        <div>
+                          <div class="text-[10px] font-bold text-[#666666] mb-1">남은 과업 (${eff.openTasks.length})</div>
+                          ${eff.openTasks.length === 0
+                            ? `<p class="text-[11px] text-[#999999]">남은 과업이 없습니다.</p>`
+                            : eff.openTasks.slice(0, 6).map(t => `
+                              <div class="flex items-center justify-between py-0.5 text-[12px] text-[#222222]">
+                                <span class="truncate">• ${escapeHtml(t.text)}</span>
+                                <span class="text-[10px] text-[#8C8C8C] shrink-0 ml-2">${t.dateStr === '대기' ? '대기' : formatShortDate(t.dateStr)}</span>
+                              </div>
+                            `).join('')
+                          }
+                        </div>
+                        <div>
+                          <div class="text-[10px] font-bold text-[#666666] mb-1">완료한 노력 (${eff.doneTasks.length})</div>
+                          ${eff.doneTasks.length === 0
+                            ? `<p class="text-[11px] text-[#999999]">아직 완료된 과업이 없습니다.</p>`
+                            : eff.doneTasks.slice(0, 6).map(t => `
+                              <div class="flex items-center justify-between py-0.5 text-[12px] text-[#777777]">
+                                <span class="truncate line-through">× ${escapeHtml(t.text)}</span>
+                                <span class="text-[10px] text-[#999999] shrink-0 ml-2">${formatShortDate(t.dateStr)}</span>
+                              </div>
+                            `).join('')
+                          }
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')
+            }
+          </div>
+
+          <!-- Life Ideas / Someday Notes (Collapsible) -->
+          <section class="border border-[#E6E6E6] rounded-xl bg-white/95 overflow-hidden">
+            <button onclick="toggleSection('lifeNotes')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-[#FAFAFA]">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-[#111111]">인생 메모 · 언젠가</span>
+                <span class="text-[11px] text-[#777777]">${state.inbox.lifeNotes.length}</span>
+              </div>
+              ${ICONS.chevron(ui.sections.lifeNotes)}
+            </button>
+            ${ui.sections.lifeNotes ? `
+              <div class="px-2.5 pb-2.5 pt-1 border-t border-[#F2F2F2]">
+                ${state.inbox.lifeNotes.length === 0
+                  ? `<p class="text-xs text-[#999999] text-center py-3">아래 입력창에 언젠가 하고 싶은 일을 적어 두세요.</p>`
+                  : state.inbox.lifeNotes.map(n => `
+                    <div class="flex items-center gap-1.5 py-1.5 px-1 rounded-lg hover:bg-[#F8F8F8]">
+                      <span class="w-6 text-center text-sm text-[#777777] shrink-0">–</span>
+                      <button onclick="openInboxEditModal('lifeNotes', '${n.id}')" class="flex-1 min-w-0 text-left flex items-center gap-1.5">
+                        <span class="text-[13px] text-[#222222] truncate">${escapeHtml(n.text)}</span>
+                        ${n.place ? ICONS.pin : ''}
+                        ${n.memo ? ICONS.memo : ''}
+                      </button>
+                      ${n.tag ? `<span class="text-[11px] text-[#666666] bg-[#F2F2F2] px-1.5 py-0.5 rounded-md shrink-0">${escapeHtml(n.tag)}</span>` : ''}
+                      <button onclick="openInboxEditModal('lifeNotes', '${n.id}')" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#EAEAEA] shrink-0">${ICONS.dots}</button>
+                    </div>
+                  `).join('')
+                }
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      `;
+    }
+
+    function toggleGoalCard(goalId) {
+      ui.goalCardExpanded[goalId] = !ui.goalCardExpanded[goalId];
+      renderMain();
+    }
+
+    function renderArchiveList() {
+      const f = ui.archiveFilter;
+      const kw = f.search.trim().toLowerCase();
+      const rows = [];
+
+      Object.keys(state.days).sort((a, b) => b.localeCompare(a)).forEach(dateStr => {
+        (state.days[dateStr].entries || []).forEach(entry => {
+          if (!matchesBulletFilter(entry, f.bullet)) return;
+          if (!matchesTagFilter(entry.tag, f.tag)) return;
+          if (kw) {
+            const hay = `${entry.text} ${entry.tag || ''} ${entry.place || ''} ${entry.memo || ''}`.toLowerCase();
+            if (!hay.includes(kw)) return;
+          }
+          rows.push({ dateStr, entry });
+        });
+      });
+
+      if (rows.length === 0) {
+        return `<div class="py-12 text-center text-xs text-[#8C8C8C]">조건에 맞는 기록이 없습니다.</div>`;
+      }
+
+      return `
+        <div class="px-3.5 py-2 text-[11px] text-[#777777] border-b border-[#EFEFEF] bg-white/80">총 ${rows.length}건</div>
+        <div class="divide-y divide-[#F0F0F0] bg-white/95">
+          ${rows.map(({ dateStr, entry }) => {
+            const b = getBulletDisplay(entry);
+            const isStruck = entry.type === 'task' && (entry.status === 'done' || entry.status === 'canceled');
+            return `
+              <div class="px-3.5 py-2 flex items-center gap-2 hover:bg-[#FAFAFA]">
+                <button onclick="jumpToDate('${dateStr}', true)" class="text-[11px] font-medium text-[#8C8C8C] hover:text-[#111111] w-14 shrink-0 text-left">
+                  ${dateStr.slice(5).replace('-', '/')}
+                </button>
+                <span class="w-4 text-center font-bold text-sm ${b.cls} shrink-0">${b.char}</span>
+                <button onclick="openEntryEditModal('${dateStr}', '${entry.id}')" class="flex-1 min-w-0 text-left flex items-center gap-1.5">
+                  <span class="text-[13px] truncate ${isStruck ? 'line-through text-[#999999]' : 'text-[#111111]'}">${escapeHtml(entry.text)}</span>
+                  ${entry.place ? ICONS.pin : ''}
+                  ${entry.memo ? ICONS.memo : ''}
+                </button>
+                ${entry.tag ? `<span class="text-[10px] text-[#666666] bg-[#F2F2F2] px-1.5 py-0.5 rounded shrink-0">${escapeHtml(entry.tag)}</span>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderArchiveTab() {
+      return `
+        <div class="pb-6">
+          ${renderTwoButtonFilterBar('archive')}
+          <div id="archive-list-container">
+            ${renderArchiveList()}
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       8. TAB 4: 주간 회고 (5 DEFAULT-COLLAPSED ACCORDIONS — GRIP + THE SYSTEM + BUJO)
+       ------------------------------------------------------------------------- */
+    function getRecent7Dates(baseDateStr) {
+      const arr = [];
+      for (let i = 0; i < 7; i++) arr.push(addDays(baseDateStr, -i));
+      return arr;
+    }
+
+    function computeEnergyData(dateList) {
+      const goalTags = new Set(state.goals.map(g => g.tag));
+      const buckets = {};
+
+      state.goals.forEach((g, idx) => {
+        buckets[g.tag] = {
+          key: g.tag,
+          goalId: g.id,
+          title: g.title,
+          tag: g.tag,
+          horizon: g.horizon || '1년',
+          shade: MONO_SHADES[idx % MONO_SHADES.length],
+          mins: 0,
+          count: 0,
+          doneItems: [],
+          openItems: []
+        };
+      });
+
+      const otherBucket = {
+        key: '__other__',
+        goalId: null,
+        title: '목표 외 (일상·잡무)',
+        tag: '목표 외',
+        horizon: '',
+        shade: '#DCDCDC',
+        mins: 0,
+        count: 0,
+        doneItems: [],
+        openItems: []
+      };
+
+      dateList.forEach(dateStr => {
+        const day = state.days[dateStr];
+        if (!day) return;
+
+        // 1) Completed tasks & Open tasks
+        (day.entries || []).forEach(e => {
+          if (e.type !== 'task' || e.status === 'canceled') return;
+          const b = (e.tag && goalTags.has(e.tag)) ? buckets[e.tag] : otherBucket;
+          if (e.status === 'done') {
+            const keptAct = (day.actuals || []).find(a => a.kept && a.linkedEntryId === e.id);
+            let mins = 30;
+            if (keptAct) mins = Math.max(5, timeToMin(keptAct.end) - timeToMin(keptAct.start));
+            else if (e.planStart && e.planEnd) mins = Math.max(5, timeToMin(e.planEnd) - timeToMin(e.planStart));
+            b.mins += mins;
+            b.count += 1;
+            b.doneItems.push({ ...e, dateStr, mins });
+          } else if (e.status === 'open') {
+            b.openItems.push({ ...e, dateStr });
+          }
+        });
+
+        // 2) Completed habits (20 min each)
+        state.habits.forEach(h => {
+          const st = day.habitStatus?.[h.id];
+          if (st?.done) {
+            const b = (h.tag && goalTags.has(h.tag)) ? buckets[h.tag] : otherBucket;
+            const mins = st.easy ? 10 : 20;
+            b.mins += mins;
+            b.count += 1;
+            b.doneItems.push({
+              id: h.id,
+              text: `[매일] ${st.easy && h.easyTitle ? h.easyTitle : h.title}`,
+              dateStr,
+              mins
+            });
+          }
+        });
+      });
+
+      const goalList = Object.values(buckets);
+      const allList = [...goalList, otherBucket];
+      const totalMins = allList.reduce((s, b) => s + b.mins, 0);
+      const totalCount = allList.reduce((s, b) => s + b.count, 0);
+      const goalMins = goalList.reduce((s, b) => s + b.mins, 0);
+      const goalCount = goalList.reduce((s, b) => s + b.count, 0);
+      const focusPctTime = totalMins > 0 ? Math.round((goalMins / totalMins) * 100) : 0;
+      const focusPctCount = totalCount > 0 ? Math.round((goalCount / totalCount) * 100) : 0;
+
+      return { goalList, otherBucket, allList, totalMins, totalCount, goalMins, goalCount, focusPctTime, focusPctCount };
+    }
+
+    function renderMonochromeDonut(items, totalVal, centerLabel, centerSub) {
+      const r = 42;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+
+      const segments = totalVal === 0
+        ? `<circle cx="56" cy="56" r="${r}" fill="none" stroke="#EBEBEB" stroke-width="14" />`
+        : items.filter(it => it.val > 0).map(it => {
+            const frac = it.val / totalVal;
+            const dash = frac * circ;
+            const seg = `<circle cx="56" cy="56" r="${r}" fill="none" stroke="${it.shade}" stroke-width="14" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" />`;
+            offset += dash;
+            return seg;
+          }).join('');
+
+      return `
+        <div class="relative w-28 h-28 shrink-0">
+          <svg viewBox="0 0 112 112" class="w-full h-full -rotate-90">
+            <circle cx="56" cy="56" r="${r}" fill="none" stroke="#F2F2F2" stroke-width="14" />
+            ${segments}
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span class="text-[15px] font-bold text-[#111111] leading-none">${centerLabel}</span>
+            <span class="text-[10px] text-[#777777] mt-1">${centerSub}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReviewTab() {
+      const baseDate = ui.selectedDate;
+      const recent7 = getRecent7Dates(baseDate);
+      const weekMon = getWeekMonday(baseDate);
+
+      /* --- 1. Energy & Goal Alignment (Grip) --- */
+      const energy = computeEnergyData(recent7);
+      const useTime = ui.energyMode === 'time';
+      const totalMetric = useTime ? energy.totalMins : energy.totalCount;
+      const focusPct = useTime ? energy.focusPctTime : energy.focusPctCount;
+
+      const chartItems = energy.allList.map(b => ({
+        ...b,
+        val: useTime ? b.mins : b.count,
+        pct: totalMetric > 0 ? Math.round(((useTime ? b.mins : b.count) / totalMetric) * 100) : 0
+      }));
+
+      const topGoal = [...energy.goalList].sort((a, b) => (useTime ? b.mins - a.mins : b.count - a.count))[0];
+      const neglectedGoals = energy.goalList.filter(g => g.count === 0);
+
+      const energyBody = `
+        <div class="px-3.5 pb-3.5 pt-2.5 border-t border-[#F0F0F0] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-[#777777]">기준: 최근 7일 완료(×)·습관 투입 비중</span>
+            <div class="inline-flex bg-[#F2F2F2] p-0.5 rounded-lg border border-[#E6E6E6] shrink-0">
+              <button onclick="setEnergyMode('time')" class="px-2 py-0.5 text-[10px] font-semibold rounded ${useTime ? 'bg-[#111111] text-white' : 'text-[#666666]'}">시간</button>
+              <button onclick="setEnergyMode('count')" class="px-2 py-0.5 text-[10px] font-semibold rounded ${!useTime ? 'bg-[#111111] text-white' : 'text-[#666666]'}">건수</button>
+            </div>
+          </div>
+
+          <!-- Donut + One-line Insight -->
+          <div class="flex items-center gap-3.5 bg-[#FAFAFA] border border-[#EBEBEB] rounded-xl p-3">
+            ${renderMonochromeDonut(
+              chartItems,
+              totalMetric,
+              `${focusPct}%`,
+              useTime ? formatDurationKo(energy.totalMins) : `총 ${energy.totalCount}건`
+            )}
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="text-xs font-bold text-[#111111]">
+                ${topGoal && topGoal.count > 0
+                  ? `${escapeHtml(topGoal.tag)}에 가장 많은 에너지 투입`
+                  : '아직 완료된 목표 과업이 없습니다'}
+              </div>
+              <p class="text-[11px] text-[#666666] leading-relaxed">
+                목표 연결 ${focusPct}% · 목표 외 ${100 - focusPct}%
+              </p>
+              <button onclick="openGoalModal(null)" class="text-[11px] font-semibold text-[#111111] underline underline-offset-2">
+                + 목표·태그 설정
+              </button>
+            </div>
+          </div>
+
+          <!-- Neglected Goal Alert -->
+          ${neglectedGoals.length > 0 ? `
+            <div class="p-2.5 rounded-xl border border-dashed border-[#BDBDBD] bg-[#FCFCFC] space-y-1.5">
+              <div class="text-[11px] font-bold text-[#333333]">이번 주 미진행 목표 (${neglectedGoals.length})</div>
+              ${neglectedGoals.map(ng => `
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="truncate text-[#555555]"><b>${escapeHtml(ng.tag)}</b> ${escapeHtml(ng.title)}</span>
+                  <button onclick="openQuickGoalTaskModal('${ng.goalId}')" class="px-2 py-0.5 text-[10px] font-semibold bg-[#111111] text-white rounded shrink-0">+ 오늘 과업</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Horizontal Energy Bars per Goal (clickable drill-down) -->
+          <div class="space-y-2">
+            ${chartItems.map(item => {
+              const isExp = ui.energyExpandedGoal === item.key;
+              return `
+                <div class="border border-[#ECECEC] rounded-xl overflow-hidden bg-white">
+                  <button onclick="toggleEnergyGoalDetail('${encodeURIComponent(item.key)}')" class="w-full p-2.5 text-left hover:bg-[#FAFAFA]">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${item.shade};"></span>
+                        <span class="font-bold text-[#111111] shrink-0">${escapeHtml(item.tag)}</span>
+                        <span class="text-[#666666] truncate">${escapeHtml(item.title)}</span>
+                      </div>
+                      <span class="font-bold text-[#111111] shrink-0">${item.pct}%</span>
+                    </div>
+                    <div class="mt-1.5 h-2 w-full bg-[#F0F0F0] rounded-full overflow-hidden">
+                      <div class="h-full rounded-full transition-all" style="width:${item.pct}%; background:${item.shade};"></div>
+                    </div>
+                    <div class="mt-1 flex items-center justify-between text-[10px] text-[#8C8C8C]">
+                      <span>완료 ${item.count}건 · ${formatDurationKo(item.mins)}</span>
+                      <span>남은 과업 ${item.openItems.length}건 ${isExp ? '▴' : '▾'}</span>
+                    </div>
+                  </button>
+
+                  ${isExp ? `
+                    <div class="px-3 pb-2.5 pt-2 bg-[#FAFAFA] border-t border-[#EFEFEF] space-y-2 text-[11px]">
+                      ${item.doneItems.length > 0 ? `
+                        <div>
+                          <div class="font-bold text-[#555555] mb-1">실행한 노력</div>
+                          ${item.doneItems.map(d => `
+                            <div class="flex justify-between py-0.5 text-[#333333]">
+                              <span class="truncate">× ${escapeHtml(d.text)}</span>
+                              <span class="text-[#8C8C8C] shrink-0 ml-2">${formatDurationKo(d.mins)}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+                      ` : `<div class="text-[#8C8C8C]">최근 7일 완료 내역이 없습니다.</div>`}
+                      ${item.openItems.length > 0 ? `
+                        <div>
+                          <div class="font-bold text-[#555555] mb-1">남은 과업</div>
+                          ${item.openItems.map(o => `
+                            <div class="flex justify-between py-0.5 text-[#555555]">
+                              <span class="truncate">• ${escapeHtml(o.text)}</span>
+                              <span class="text-[#999999] shrink-0 ml-2">${formatShortDate(o.dateStr)}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                      ${item.key === '__other__' && item.openItems.length > 0 ? `
+                        <button onclick="pruneUnlinkedOpenTasks()" class="w-full py-1.5 text-[11px] font-semibold border border-[#111111] text-[#111111] rounded-lg hover:bg-[#111111] hover:text-white transition">
+                          목표 외 미완료 일괄 취소선 정리
+                        </button>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      /* --- 2. Schedule Adherence (Grip — Separated Kept vs Disrupted Filters) --- */
+      let totalPlans = 0;
+      const keptList = [];
+      const disruptedList = [];
+
+      recent7.forEach(dateStr => {
+        const day = state.days[dateStr];
+        if (!day) return;
+        totalPlans += (day.entries || []).filter(e => e.planStart && e.planEnd && e.status !== 'canceled').length;
+        (day.actuals || []).forEach(a => {
+          if (a.kept) keptList.push({ ...a, dateStr });
+          else disruptedList.push({ ...a, dateStr });
+        });
+      });
+
+      const keptRate = totalPlans > 0 ? Math.min(100, Math.round((keptList.length / totalPlans) * 100)) : 0;
+      const filteredScheduleItems = ui.scheduleEvalFilter === 'kept'
+        ? keptList
+        : (ui.scheduleEvalFilter === 'disrupted' ? disruptedList : [...keptList, ...disruptedList].sort((a, b) => b.dateStr.localeCompare(a.dateStr)));
+
+      const scheduleEvalBody = `
+        <div class="px-3.5 pb-3.5 pt-2.5 border-t border-[#F0F0F0] space-y-2.5">
+          <div class="text-[11px] text-[#777777]">기준: '계획 지킴 ✓' 실제 블록 ÷ 전체 계획 블록 (${keptList.length}/${totalPlans})</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setScheduleEvalFilter('all')" class="py-1.5 rounded-lg text-[11px] font-semibold border ${ui.scheduleEvalFilter === 'all' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#444444] border-[#DCDCDC]'}">
+              전체 (${keptList.length + disruptedList.length})
+            </button>
+            <button onclick="setScheduleEvalFilter('kept')" class="py-1.5 rounded-lg text-[11px] font-semibold border ${ui.scheduleEvalFilter === 'kept' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#444444] border-[#DCDCDC]'}">
+              계획 지킴 ✓ (${keptList.length})
+            </button>
+            <button onclick="setScheduleEvalFilter('disrupted')" class="py-1.5 rounded-lg text-[11px] font-semibold border ${ui.scheduleEvalFilter === 'disrupted' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#444444] border-[#DCDCDC]'}">
+              변경·방해 (${disruptedList.length})
+            </button>
+          </div>
+
+          <div class="space-y-1.5">
+            ${filteredScheduleItems.length === 0
+              ? `<p class="text-xs text-[#999999] text-center py-3">해당 내역이 없습니다.</p>`
+              : filteredScheduleItems.map(item => `
+                <div class="p-2.5 rounded-lg border ${item.kept ? 'border-[#E6E6E6] bg-white' : 'border-[#D4D4D4] bg-[#FAFAFA]'} text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-[#111111] truncate">${item.kept ? '✓ ' : '≠ '}${escapeHtml(item.text)}</span>
+                    <span class="text-[10px] text-[#8C8C8C] shrink-0">${formatShortDate(item.dateStr)} ${item.start}–${item.end}</span>
+                  </div>
+                  ${!item.kept && item.reason ? `<div class="text-[11px] text-[#666666] mt-1">사유: ${escapeHtml(item.reason)}</div>` : ''}
+                </div>
+              `).join('')
+            }
+          </div>
+        </div>
+      `;
+
+      /* --- 3. Habit Review (The System) --- */
+      const habitStats = state.habits.map(h => {
+        let done = 0, easy = 0;
+        recent7.forEach(dateStr => {
+          const st = state.days[dateStr]?.habitStatus?.[h.id];
+          if (st?.done) {
+            done++;
+            if (st.easy) easy++;
+          }
+        });
+        return { habit: h, done, easy };
+      });
+      const avgHabitDays = habitStats.length > 0
+        ? (habitStats.reduce((s, x) => s + x.done, 0) / habitStats.length).toFixed(1)
+        : '0.0';
+
+      const habitReviewBody = `
+        <div class="px-3.5 pb-3.5 pt-2.5 border-t border-[#F0F0F0] space-y-2.5">
+          <div class="text-[11px] text-[#777777]">최근 7일 실행 빈도를 보고 난이도를 조정하세요.</div>
+          ${habitStats.length === 0
+            ? `<p class="text-xs text-[#999999] text-center py-2">등록된 매일 하기가 없습니다.</p>`
+            : habitStats.map(({ habit, done, easy }) => `
+              <div class="p-2.5 rounded-xl border border-[#E6E6E6] bg-white space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-[#111111] truncate">${escapeHtml(habit.title)}</span>
+                  <span class="text-[11px] font-semibold text-[#555555] shrink-0">${done}/7일 ${easy > 0 ? `(쉽게 ${easy})` : ''}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="showToast('현재 난이도를 유지합니다.')" class="flex-1 py-1 text-[11px] font-medium border border-[#E0E0E0] rounded-lg text-[#444444] hover:bg-[#F5F5F5]">유지</button>
+                  <button onclick="openHabitEditModal('${habit.id}', 'easier')" class="flex-1 py-1 text-[11px] font-medium border border-[#E0E0E0] rounded-lg text-[#444444] hover:bg-[#F5F5F5]">더 쉽게</button>
+                  <button onclick="openHabitEditModal('${habit.id}', 'upgrade')" class="flex-1 py-1 text-[11px] font-semibold bg-[#111111] text-white rounded-lg">Ver 2.0 ↑</button>
+                </div>
+              </div>
+            `).join('')
+          }
+        </div>
+      `;
+
+      /* --- 4. Incomplete Task Migration (Bullet Journal) --- */
+      const incompleteItems = [];
+      recent7.forEach(dateStr => {
+        (state.days[dateStr]?.entries || []).forEach(e => {
+          if (e.type === 'task' && e.status === 'open') {
+            incompleteItems.push({ dateStr, entry: e });
+          }
+        });
+      });
+
+      const incompleteBody = `
+        <div class="px-3.5 pb-3.5 pt-2.5 border-t border-[#F0F0F0] space-y-2">
+          <div class="text-[11px] text-[#777777]">계속 챙길 일은 대기함으로 넘기고(> ), 안 할 일은 취소선을 그어 덜어내세요.</div>
+          ${incompleteItems.length === 0
+            ? `<p class="text-xs text-[#999999] text-center py-3">최근 7일 미완료 할 일이 모두 정리되었습니다.</p>`
+            : incompleteItems.map(({ dateStr, entry }) => `
+              <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[#F2F2F2] last:border-0">
+                <div class="min-w-0">
+                  <div class="text-xs text-[#111111] truncate">• ${escapeHtml(entry.text)}</div>
+                  <div class="text-[10px] text-[#8C8C8C]">${formatShortDate(dateStr)} ${entry.tag ? escapeHtml(entry.tag) : ''}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="reviewMigrateTask('${dateStr}', '${entry.id}')" class="px-2 py-1 text-[10px] font-semibold bg-[#111111] text-white rounded-md">> 대기함</button>
+                  <button onclick="reviewCancelTask('${dateStr}', '${entry.id}')" class="px-2 py-1 text-[10px] font-medium border border-[#D4D4D4] text-[#555555] rounded-md bg-white">취소선</button>
+                </div>
+              </div>
+            `).join('')
+          }
+        </div>
+      `;
+
+      /* --- 5. Weekly Log Summary (○ Events & – Notes grouped by Week Toggles) + Reflection --- */
+      const weeklyLogsMap = new Map();
+      let totalEvents = 0, totalNotes = 0;
+
+      Object.keys(state.days).sort((a, b) => b.localeCompare(a)).forEach(dateStr => {
+        const logs = (state.days[dateStr]?.entries || []).filter(e => e.type === 'event' || e.type === 'note');
+        if (logs.length === 0) return;
+        const wk = getWeekMonday(dateStr);
+        if (!weeklyLogsMap.has(wk)) weeklyLogsMap.set(wk, []);
+        logs.forEach(l => {
+          if (l.type === 'event') totalEvents++;
+          else totalNotes++;
+          weeklyLogsMap.get(wk).push({ dateStr, entry: l });
+        });
+      });
+
+      let weeklyLogsHtml = '';
+      weeklyLogsMap.forEach((items, wk) => {
+        const isOpen = !ui.reviewLogCollapsed[wk];
+        weeklyLogsHtml += `
+          <div class="border border-[#EAEAEA] rounded-lg overflow-hidden bg-white">
+            <button onclick="toggleReviewLogWeek('${wk}')" class="w-full px-3 py-2 flex items-center justify-between bg-[#FAFAFA] text-left">
+              <span class="text-[11px] font-bold text-[#333333]">${formatWeekLabel(wk)} (${items.length})</span>
+              ${ICONS.chevron(isOpen)}
+            </button>
+            ${isOpen ? `
+              <div class="px-3 py-2 space-y-1.5 border-t border-[#F0F0F0]">
+                ${items.map(({ dateStr, entry }) => `
+                  <div class="flex items-start gap-2 text-xs">
+                    <span class="font-bold text-[#444444] shrink-0">${entry.type === 'event' ? '○' : '–'}</span>
+                    <span class="flex-1 text-[#222222] leading-snug">${escapeHtml(entry.text)}</span>
+                    <span class="text-[10px] text-[#999999] shrink-0">${dateStr.slice(5).replace('-', '/')}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      const reflectionVal = state.weeklyReflections[weekMon] || '';
+
+      const summaryBody = `
+        <div class="px-3.5 pb-3.5 pt-2.5 border-t border-[#F0F0F0] space-y-3">
+          <div class="space-y-2">
+            ${weeklyLogsHtml || `<p class="text-xs text-[#999999] text-center py-2">기록된 사건(○)이나 메모(–)가 없습니다.</p>`}
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#333333] mb-1">이번 주 한 줄 회고 (자동 저장)</label>
+            <textarea
+              rows="2"
+              oninput="updateWeeklyReflection('${weekMon}', this.value)"
+              placeholder="이번 주 나를 가장 잘 움직이게 한 점과 다음 주 바꿀 한 가지는?"
+              class="w-full p-2.5 text-xs bg-[#FAFAFA] border border-[#E0E0E0] focus:border-[#111111] focus:bg-white rounded-xl outline-none resize-none"
+            >${escapeHtml(reflectionVal)}</textarea>
+          </div>
+        </div>
+      `;
+
+      const accordionCard = (key, title, kpi, bodyHtml) => `
+        <section class="border border-[#E6E6E6] rounded-xl bg-white/95 overflow-hidden">
+          <button onclick="toggleReviewSection('${key}')" class="w-full px-3.5 py-3 flex items-center justify-between text-left hover:bg-[#FAFAFA]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[13px] font-bold text-[#111111] shrink-0">${title}</span>
+              <span class="text-[11px] font-medium text-[#777777] truncate">${kpi}</span>
+            </div>
+            ${ICONS.chevron(ui.reviewOpen[key])}
+          </button>
+          ${ui.reviewOpen[key] ? bodyHtml : ''}
+        </section>
+      `;
+
+      return `
+        <div class="p-3.5 space-y-2.5 pb-6">
+          ${accordionCard('energy', '목표 & 에너지 비중', `목표 집중 ${focusPct}% · ${formatDurationKo(energy.totalMins)}`, energyBody)}
+          ${accordionCard('schedule', '시간표 이행', `지킴 ${keptRate}% (${keptList.length}/${totalPlans})`, scheduleEvalBody)}
+          ${accordionCard('habits', '매일 하기 점검', `평균 ${avgHabitDays}일 / 7일`, habitReviewBody)}
+          ${accordionCard('incomplete', '못 한 일 정리', `미완료 ${incompleteItems.length}건`, incompleteBody)}
+          ${accordionCard('summary', '기록 요약 & 회고', `○ ${totalEvents} · – ${totalNotes}`, summaryBody)}
+        </div>
+      `;
+    }
+
+    function setEnergyMode(mode) {
+      ui.energyMode = mode;
+      renderMain();
+    }
+
+    function toggleEnergyGoalDetail(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      ui.energyExpandedGoal = ui.energyExpandedGoal === key ? null : key;
+      renderMain();
+    }
+
+    function setScheduleEvalFilter(filter) {
+      ui.scheduleEvalFilter = filter;
+      renderMain();
+    }
+
+    function toggleReviewLogWeek(wk) {
+      ui.reviewLogCollapsed[wk] = !ui.reviewLogCollapsed[wk];
+      renderMain();
+    }
+
+    function updateWeeklyReflection(weekMon, val) {
+      state.weeklyReflections[weekMon] = val;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveState, 300);
+    }
+
+    /* -------------------------------------------------------------------------
+       9. BOTTOM CONTEXT BAR (GEMINI SEND ICON + "태그" SELECTOR)
+       ------------------------------------------------------------------------- */
+    function renderBottomBar() {
+      const bar = document.getElementById('app-bottom-bar');
+      const tags = getAllTags();
+
+      // Today (Day mode) quick capture bar
+      if (ui.activeTab === 'today' && ui.todayViewMode === 'day') {
+        const bulletCycleChar = ui.inputBullet === 'task' ? '•' : (ui.inputBullet === 'event' ? '○' : '–');
+        bar.classList.remove('hidden');
+        bar.innerHTML = `
+          <form onsubmit="handleAddDailyEntry(event)" class="px-3 py-2 flex items-center gap-1.5">
+            <button type="button" onclick="cycleInputBullet()" class="w-8 h-8 rounded-lg border border-[#DCDCDC] bg-white text-[16px] font-bold text-[#111111] flex items-center justify-center shrink-0" title="유형 전환 (• / ○ / –)">
+              ${bulletCycleChar}
+            </button>
+            <input
+              id="daily-input-text"
+              type="text"
+              placeholder="${ui.inputBullet === 'task' ? '할 일 적기...' : (ui.inputBullet === 'event' ? '사건 기록...' : '메모 남기기...')}"
+              class="flex-1 min-w-0 px-2.5 py-2 text-[13px] bg-[#F5F5F5] focus:bg-white border border-transparent focus:border-[#111111] rounded-xl outline-none"
+            />
+            <select
+              id="daily-input-tag"
+              onchange="ui.inputTag = this.value"
+              class="max-w-[82px] px-2 py-2 text-[11px] font-medium bg-[#F5F5F5] border border-[#E6E6E6] rounded-xl text-[#333333] outline-none shrink-0"
+            >
+              <option value="">태그</option>
+              ${tags.map(t => `<option value="${escapeHtml(t)}" ${ui.inputTag === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+            </select>
+            <button type="submit" class="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0 active:scale-95 transition" aria-label="전송">
+              ${ICONS.send}
+            </button>
+          </form>
+        `;
+        return;
+      }
+
+      // Schedule tab: Unscheduled tasks collapsible drawer
+      if (ui.activeTab === 'schedule') {
+        const day = getDayData(ui.selectedDate);
+        const unscheduled = day.entries.filter(e => e.type === 'task' && e.status === 'open' && (!e.planStart || !e.planEnd));
+        bar.classList.remove('hidden');
+        bar.innerHTML = `
+          <div class="px-3.5 py-2">
+            <button onclick="toggleSection('unscheduled')" class="w-full flex items-center justify-between text-left py-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-[#111111]">시간 미정 할 일</span>
+                <span class="text-[11px] text-[#777777]">${unscheduled.length}</span>
+              </div>
+              ${ICONS.chevron(ui.sections.unscheduled)}
+            </button>
+            ${ui.sections.unscheduled ? `
+              <div class="mt-2 max-h-36 overflow-y-auto space-y-1.5 pb-1">
+                ${unscheduled.length === 0
+                  ? `<p class="text-[11px] text-[#999999] py-1">오늘 모든 할 일이 시간표에 배치되었습니다.</p>`
+                  : unscheduled.map(item => `
+                    <div class="flex items-center justify-between gap-2 text-xs bg-[#F8F8F8] px-2.5 py-1.5 rounded-lg">
+                      <span class="truncate text-[#111111]">• ${escapeHtml(item.text)}</span>
+                      <button onclick="openPlanBlockModal('${ui.selectedDate}', '${item.id}', '14:00')" class="px-2 py-0.5 text-[10px] font-semibold bg-[#111111] text-white rounded shrink-0">+ 시간 넣기</button>
+                    </div>
+                  `).join('')
+                }
+              </div>
+            ` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      // Inbox (Waiting or Life Notes) quick add bar
+      if (ui.activeTab === 'inbox' && (ui.inboxSubTab === 'waiting' || ui.inboxSubTab === 'life')) {
+        const targetList = ui.inboxSubTab === 'waiting' ? 'waiting' : 'lifeNotes';
+        bar.classList.remove('hidden');
+        bar.innerHTML = `
+          <form onsubmit="handleAddInboxItem(event, '${targetList}')" class="px-3 py-2 flex items-center gap-1.5">
+            <input
+              id="inbox-input-text"
+              type="text"
+              placeholder="${targetList === 'waiting' ? '대기할 일 적기...' : '인생 메모 · 언젠가 적기...'}"
+              class="flex-1 min-w-0 px-3 py-2 text-[13px] bg-[#F5F5F5] focus:bg-white border border-transparent focus:border-[#111111] rounded-xl outline-none"
+            />
+            <select
+              id="inbox-input-tag"
+              onchange="ui.inboxInputTag = this.value"
+              class="max-w-[82px] px-2 py-2 text-[11px] font-medium bg-[#F5F5F5] border border-[#E6E6E6] rounded-xl text-[#333333] outline-none shrink-0"
+            >
+              <option value="">태그</option>
+              ${tags.map(t => `<option value="${escapeHtml(t)}" ${ui.inboxInputTag === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+            </select>
+            <button type="submit" class="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0 active:scale-95 transition" aria-label="전송">
+              ${ICONS.send}
+            </button>
+          </form>
+        `;
+        return;
+      }
+
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('app-nav');
+      const tabs = [
+        { id: 'today', label: '오늘', symbol: '•' },
+        { id: 'schedule', label: '시간표', symbol: '◫' },
+        { id: 'inbox', label: '할 일함', symbol: '>' },
+        { id: 'review', label: '주간 회고', symbol: '◎' }
+      ];
+      nav.innerHTML = `
+        <div class="grid grid-cols-4 px-2 py-1.5">
+          ${tabs.map(t => {
+            const active = ui.activeTab === t.id;
+            return `
+              <button onclick="switchTab('${t.id}')" class="py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${active ? 'text-[#111111]' : 'text-[#999999] hover:text-[#555555]'}">
+                <span class="text-[15px] leading-none font-bold">${t.symbol}</span>
+                <span class="text-[10px] ${active ? 'font-bold' : 'font-medium'}">${t.label}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       10. ACTIONS — DAILY LOG, HABITS, INBOX, GOALS, SCHEDULE, REVIEW
+       ========================================================================= */
+    function cycleInputBullet() {
+      const order = ['task', 'event', 'note'];
+      ui.inputBullet = order[(order.indexOf(ui.inputBullet) + 1) % order.length];
+      renderBottomBar();
+      const inp = document.getElementById('daily-input-text');
+      if (inp) inp.focus();
+    }
+
+    function handleAddDailyEntry(e) {
+      e.preventDefault();
+      const inp = document.getElementById('daily-input-text');
+      const tagSel = document.getElementById('daily-input-tag');
+      const text = (inp?.value || '').trim();
+      if (!text) return;
+
+      const day = getDayData(ui.selectedDate);
+      day.entries.push({
+        id: uid('ent'),
+        type: ui.inputBullet,
+        text,
+        status: 'open',
+        tag: tagSel ? tagSel.value : '',
+        place: '',
+        memo: ''
+      });
+      ui.sections.dailyLog = true;
+      saveState();
+      render();
+      const nextInp = document.getElementById('daily-input-text');
+      if (nextInp) nextInp.focus();
+    }
+
+    // Front symbol tap cycle: • (open) -> × (done) -> > (migrated to 대기) -> • (open)
+    function cycleEntrySymbol(dateStr, entryId) {
+      const day = getDayData(dateStr);
+      const entry = day.entries.find(e => e.id === entryId);
+      if (!entry) return;
+
+      if (entry.type !== 'task') {
+        openEntryEditModal(dateStr, entryId);
+        return;
+      }
+
+      if (entry.status === 'open') {
+        entry.status = 'done';
+        showToast('× 완료 처리했습니다.');
+      } else if (entry.status === 'done') {
+        entry.status = 'migrated';
+        // Push to 대기함 if not already linked
+        const already = state.inbox.waiting.some(w => w.sourceEntryId === entry.id);
+        if (!already) {
+          state.inbox.waiting.unshift({
+            id: uid('wait'),
+            text: entry.text,
+            tag: entry.tag || '',
+            place: entry.place || '',
+            memo: entry.memo || '',
+            fromDate: dateStr,
+            sourceEntryId: entry.id
+          });
+        }
+        showToast('> 대기함으로 넘겼습니다.');
+      } else {
+        // migrated or canceled -> restore to open
+        if (entry.status === 'migrated') {
+          state.inbox.waiting = state.inbox.waiting.filter(w => w.sourceEntryId !== entry.id);
+        }
+        entry.status = 'open';
+        showToast('• 할 일로 복원했습니다.');
+      }
+
+      saveState();
+      render();
+    }
+
+    function pullYesterdayTask(yestStr, entryId, dest) {
+      const yDay = getDayData(yestStr);
+      const item = yDay.entries.find(e => e.id === entryId);
+      if (!item) return;
+
+      item.status = 'migrated'; // preserve > in yesterday history
+
+      if (dest === 'today') {
+        const curDay = getDayData(ui.selectedDate);
+        curDay.entries.push({
+          id: uid('ent'),
+          type: 'task',
+          text: item.text,
+          status: 'open',
+          tag: item.tag || '',
+          place: item.place || '',
+          memo: item.memo || ''
+        });
+        showToast('오늘 데일리 로그로 가져왔습니다.');
+      } else {
+        state.inbox.waiting.unshift({
+          id: uid('wait'),
+          text: item.text,
+          tag: item.tag || '',
+          place: item.place || '',
+          memo: item.memo || '',
+          fromDate: yestStr,
+          sourceEntryId: item.id
+        });
+        showToast('> 대기함으로 넘겼습니다.');
+      }
+      saveState();
+      render();
+    }
+
+    function toggleHabitDone(dateStr, habitId) {
+      const day = getDayData(dateStr);
+      const cur = day.habitStatus[habitId] || { done: false, easy: false };
+      day.habitStatus[habitId] = { ...cur, done: !cur.done };
+      saveState();
+      render();
+    }
+
+    function toggleHabitEasy(dateStr, habitId) {
+      const day = getDayData(dateStr);
+      const cur = day.habitStatus[habitId] || { done: false, easy: false };
+      day.habitStatus[habitId] = { ...cur, easy: !cur.easy };
+      closeModal();
+      saveState();
+      render();
+      showToast(day.habitStatus[habitId].easy ? '더 쉽게 버전으로 낮췄습니다.' : '기본 버전으로 돌아왔습니다.');
+    }
+
+    function splitHabitIntoDailyLog(dateStr, habitId) {
+      const habit = state.habits.find(h => h.id === habitId);
+      if (!habit) return;
+      const day = getDayData(dateStr);
+      const steps = [
+        `${habit.title} — 1단계: 시작 준비 (1분)`,
+        `${habit.title} — 2단계: 핵심 실행`
+      ];
+      steps.forEach(txt => {
+        day.entries.push({
+          id: uid('ent'),
+          type: 'task',
+          text: txt,
+          status: 'open',
+          tag: habit.tag || '',
+          place: habit.place || '',
+          memo: habit.memo || ''
+        });
+      });
+      ui.sections.dailyLog = true;
+      closeModal();
+      saveState();
+      render();
+      showToast('데일리 로그에 2단계로 쪼개어 추가했습니다.');
+    }
+
+    function handleAddInboxItem(e, listKey) {
+      e.preventDefault();
+      const inp = document.getElementById('inbox-input-text');
+      const tagSel = document.getElementById('inbox-input-tag');
+      const text = (inp?.value || '').trim();
+      if (!text) return;
+
+      state.inbox[listKey].unshift({
+        id: uid(listKey === 'waiting' ? 'wait' : 'life'),
+        text,
+        tag: tagSel ? tagSel.value : '',
+        place: '',
+        memo: '',
+        fromDate: ''
+      });
+      saveState();
+      render();
+    }
+
+    function moveWaitingToToday(waitId) {
+      const idx = state.inbox.waiting.findIndex(w => w.id === waitId);
+      if (idx === -1) return;
+      const item = state.inbox.waiting[idx];
+      state.inbox.waiting.splice(idx, 1);
+
+      const day = getDayData(ui.selectedDate);
+      day.entries.push({
+        id: uid('ent'),
+        type: 'task',
+        text: item.text,
+        status: 'open',
+        tag: item.tag || '',
+        place: item.place || '',
+        memo: item.memo || ''
+      });
+      saveState();
+      render();
+      showToast(`${formatShortDate(ui.selectedDate)} 데일리 로그로 이동했습니다.`);
+    }
+
+    function reviewMigrateTask(dateStr, entryId) {
+      const day = getDayData(dateStr);
+      const entry = day.entries.find(e => e.id === entryId);
+      if (!entry) return;
+      entry.status = 'migrated';
+      state.inbox.waiting.unshift({
+        id: uid('wait'),
+        text: entry.text,
+        tag: entry.tag || '',
+        place: entry.place || '',
+        memo: entry.memo || '',
+        fromDate: dateStr,
+        sourceEntryId: entry.id
+      });
+      saveState();
+      render();
+      showToast('> 대기함으로 넘겼습니다.');
+    }
+
+    function reviewCancelTask(dateStr, entryId) {
+      const day = getDayData(dateStr);
+      const entry = day.entries.find(e => e.id === entryId);
+      if (!entry) return;
+      entry.status = 'canceled';
+      saveState();
+      render();
+      showToast('취소선으로 정리했습니다.');
+    }
+
+    function pruneUnlinkedOpenTasks() {
+      const recent7 = getRecent7Dates(ui.selectedDate);
+      const goalTags = new Set(state.goals.map(g => g.tag));
+      let count = 0;
+      recent7.forEach(dateStr => {
+        const day = state.days[dateStr];
+        if (!day) return;
+        (day.entries || []).forEach(e => {
+          if (e.type === 'task' && e.status === 'open' && (!e.tag || !goalTags.has(e.tag))) {
+            e.status = 'canceled';
+            count++;
+          }
+        });
+      });
+      saveState();
+      render();
+      showToast(`목표 외 미완료 ${count}건을 취소선 정리했습니다.`);
+    }
+
+    /* =========================================================================
+       11. MODALS & BOTTOM SHEETS (ZERO alert()/confirm())
+       ========================================================================= */
+    function openModal(html) {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = html;
+      root.classList.remove('hidden');
+      root.onclick = (e) => {
+        if (e.target === root) closeModal();
+      };
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.innerHTML = '';
+    }
+
+    function tagSelectOptionsHtml(selectedTag) {
+      const tags = getAllTags();
+      return `<option value="">태그</option>` + tags.map(t =>
+        `<option value="${escapeHtml(t)}" ${selectedTag === t ? 'selected' : ''}>${escapeHtml(t)}</option>`
+      ).join('');
+    }
+
+    // 11A. Daily Entry Context Menu (⋯) — NO 쪼개기/더 쉽게 here!
+    function openEntryMenuModal(dateStr, entryId) {
+      const day = getDayData(dateStr);
+      const entry = day.entries.find(e => e.id === entryId);
+      if (!entry) return;
+      const isCanceled = entry.status === 'canceled';
+
+      openModal(`
+        <div class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-2 border border-[#E6E6E6]">
+          <div class="pb-2 border-b border-[#EFEFEF]">
+            <div class="text-xs font-bold text-[#111111] truncate">${escapeHtml(entry.text)}</div>
+            ${(entry.place || entry.memo) ? `
+              <div class="text-[11px] text-[#777777] mt-1 space-y-0.5">
+                ${entry.place ? `<div>장소: ${escapeHtml(entry.place)}</div>` : ''}
+                ${entry.memo ? `<div>메모: ${escapeHtml(entry.memo)}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+          <button onclick="openEntryEditModal('${dateStr}', '${entryId}')" class="w-full py-2.5 px-3 text-left text-xs font-semibold text-[#111111] rounded-xl hover:bg-[#F5F5F5]">
+            편집 · 장소 / 메모 추가
+          </button>
+          ${entry.type === 'task' ? `
+            <button onclick="openPlanBlockModal('${dateStr}', '${entryId}', '${entry.planStart || '10:00'}')" class="w-full py-2.5 px-3 text-left text-xs font-medium text-[#222222] rounded-xl hover:bg-[#F5F5F5]">
+              시간표에 배치 (${entry.planStart ? `${entry.planStart}–${entry.planEnd}` : '시간 지정'})
+            </button>
+            <button onclick="toggleEntryCanceled('${dateStr}', '${entryId}')" class="w-full py-2.5 px-3 text-left text-xs font-medium text-[#222222] rounded-xl hover:bg-[#F5F5F5]">
+              ${isCanceled ? '취소선 해제 (• 복원)' : '취소선 긋기 (안 하기로 결정)'}
+            </button>
+          ` : ''}
+          <button onclick="deleteEntry('${dateStr}', '${entryId}')" class="w-full py-2.5 px-3 text-left text-xs font-semibold text-[#666666] rounded-xl hover:bg-[#F5F5F5]">
+            기록 삭제
+          </button>
+          <button onclick="closeModal()" class="w-full py-2.5 text-center text-xs font-semibold text-[#777777] bg-[#F5F5F5] rounded-xl">닫기</button>
+        </div>
+      `);
+    }
+
+    function toggleEntryCanceled(dateStr, entryId) {
+      const day = getDayData(dateStr);
+      const entry = day.entries.find(e => e.id === entryId);
+      if (!entry) return;
+      entry.status = entry.status === 'canceled' ? 'open' : 'canceled';
+      closeModal();
+      saveState();
+      render();
+    }
+
+    function deleteEntry(dateStr, entryId) {
+      const day = getDayData(dateStr);
+      day.entries = day.entries.filter(e => e.id !== entryId);
+      closeModal();
+      saveState();
+      render();
+      showToast('기록을 삭제했습니다.');
+    }
+
+    // 11B. Daily Entry Post-Edit Modal (Text, Bullet Type, Tag, Place, Memo)
+    function openEntryEditModal(dateStr, entryId) {
+      const day = getDayData(dateStr);
+      const entry = day.entries.find(e => e.id === entryId);
+      if (!entry) return;
+
+      openModal(`
+        <form onsubmit="saveEntryEdit(event, '${dateStr}', '${entryId}')" class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#111111]">기록 편집</h3>
+            <button type="button" onclick="closeModal()" class="text-xs text-[#8C8C8C]">닫기</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            ${[
+              { v: 'task', l: '• 할 일' },
+              { v: 'event', l: '○ 사건' },
+              { v: 'note', l: '– 메모' }
+            ].map(opt => `
+              <label class="cursor-pointer">
+                <input type="radio" name="edit-entry-type" value="${opt.v}" ${entry.type === opt.v ? 'checked' : ''} class="peer hidden" />
+                <div class="py-1.5 text-center text-xs font-semibold rounded-lg border border-[#DCDCDC] text-[#555555] peer-checked:bg-[#111111] peer-checked:text-white peer-checked:border-[#111111]">
+                  ${opt.l}
+                </div>
+              </label>
+            `).join('')}
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">내용</label>
+            <input id="edit-entry-text" type="text" required value="${escapeHtml(entry.text)}" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">태그</label>
+              <select id="edit-entry-tag" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl bg-white outline-none">
+                ${tagSelectOptionsHtml(entry.tag || '')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">장소</label>
+              <input id="edit-entry-place" type="text" value="${escapeHtml(entry.place || '')}" placeholder="예: 카페, 본사" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">세부 메모</label>
+            <textarea id="edit-entry-memo" rows="2" placeholder="세부 내용, 참고 링크, 준비물 등" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none resize-none">${escapeHtml(entry.memo || '')}</textarea>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="deleteEntry('${dateStr}', '${entryId}')" class="px-3.5 py-2.5 text-xs font-semibold text-[#666666] border border-[#DCDCDC] rounded-xl">삭제</button>
+            <button type="submit" class="flex-1 py-2.5 text-xs font-semibold bg-[#111111] text-white rounded-xl">저장</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveEntryEdit(e, dateStr, entryId) {
+      e.preventDefault();
+      const day = getDayData(dateStr);
+      const entry = day.entries.find(x => x.id === entryId);
+      if (!entry) return;
+
+      const checkedType = document.querySelector('input[name="edit-entry-type"]:checked');
+      entry.type = checkedType ? checkedType.value : entry.type;
+      entry.text = (document.getElementById('edit-entry-text').value || '').trim() || entry.text;
+      entry.tag = document.getElementById('edit-entry-tag').value || '';
+      entry.place = (document.getElementById('edit-entry-place').value || '').trim();
+      entry.memo = (document.getElementById('edit-entry-memo').value || '').trim();
+
+      closeModal();
+      saveState();
+      render();
+      showToast('수정되었습니다.');
+    }
+
+    // 11C. Habit Context Menu (⋯) — ONLY 더 쉽게 · 쪼개기 · 편집 · 삭제
+    function openHabitMenuModal(dateStr, habitId) {
+      const habit = state.habits.find(h => h.id === habitId);
+      if (!habit) return;
+      const day = getDayData(dateStr);
+      const isEasy = Boolean(day.habitStatus[habitId]?.easy);
+
+      openModal(`
+        <div class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-2 border border-[#E6E6E6]">
+          <div class="pb-2 border-b border-[#EFEFEF]">
+            <div class="text-xs font-bold text-[#111111]">${escapeHtml(habit.title)}</div>
+            <div class="text-[11px] text-[#777777] mt-0.5">더 쉽게: ${escapeHtml(habit.easyTitle || '미설정')}</div>
+          </div>
+          <button onclick="toggleHabitEasy('${dateStr}', '${habitId}')" class="w-full py-2.5 px-3 text-left text-xs font-semibold text-[#111111] rounded-xl hover:bg-[#F5F5F5]">
+            ${isEasy ? '기본 난이도로 복귀' : '더 쉽게 전환 (오늘 문턱 낮추기)'}
+          </button>
+          <button onclick="splitHabitIntoDailyLog('${dateStr}', '${habitId}')" class="w-full py-2.5 px-3 text-left text-xs font-medium text-[#222222] rounded-xl hover:bg-[#F5F5F5]">
+            쪼개기 (데일리 로그에 2단계로 추가)
+          </button>
+          <button onclick="openHabitEditModal('${habitId}')" class="w-full py-2.5 px-3 text-left text-xs font-medium text-[#222222] rounded-xl hover:bg-[#F5F5F5]">
+            편집 · 태그 / 장소 / 메모
+          </button>
+          <button onclick="deleteHabit('${habitId}')" class="w-full py-2.5 px-3 text-left text-xs font-semibold text-[#666666] rounded-xl hover:bg-[#F5F5F5]">
+            매일 하기 삭제
+          </button>
+          <button onclick="closeModal()" class="w-full py-2.5 text-center text-xs font-semibold text-[#777777] bg-[#F5F5F5] rounded-xl">닫기</button>
+        </div>
+      `);
+    }
+
+    function openHabitEditModal(habitId, modeHint) {
+      const habit = habitId ? state.habits.find(h => h.id === habitId) : null;
+      const heading = !habit
+        ? '매일 하기 추가'
+        : (modeHint === 'upgrade' ? '매일 하기 업그레이드 (Ver 2.0)' : (modeHint === 'easier' ? '매일 하기 더 쉽게 조정' : '매일 하기 편집'));
+
+      openModal(`
+        <form onsubmit="saveHabitEdit(event, '${habitId || ''}')" class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#111111]">${heading}</h3>
+            <button type="button" onclick="closeModal()" class="text-xs text-[#8C8C8C]">닫기</button>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">매일 하기 이름</label>
+            <input id="hab-title" type="text" required value="${escapeHtml(habit?.title || '')}" placeholder="예: 아침 3km 러닝" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">더 쉽게 버전 (컨디션 안 좋을 때)</label>
+            <input id="hab-easy" type="text" value="${escapeHtml(habit?.easyTitle || '')}" placeholder="예: 현관 밖 5분 산책" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">태그</label>
+              <select id="hab-tag" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl bg-white outline-none">
+                ${tagSelectOptionsHtml(habit?.tag || '')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">장소</label>
+              <input id="hab-place" type="text" value="${escapeHtml(habit?.place || '')}" placeholder="예: 한강, 책상" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">세부 메모</label>
+            <textarea id="hab-memo" rows="2" placeholder="실행 트리거나 예외 규칙" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none resize-none">${escapeHtml(habit?.memo || '')}</textarea>
+          </div>
+          <div class="flex gap-2 pt-1">
+            ${habit ? `<button type="button" onclick="deleteHabit('${habit.id}')" class="px-3.5 py-2.5 text-xs font-semibold text-[#666666] border border-[#DCDCDC] rounded-xl">삭제</button>` : ''}
+            <button type="submit" class="flex-1 py-2.5 text-xs font-semibold bg-[#111111] text-white rounded-xl">저장</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveHabitEdit(e, habitId) {
+      e.preventDefault();
+      const title = (document.getElementById('hab-title').value || '').trim();
+      if (!title) return;
+      const easyTitle = (document.getElementById('hab-easy').value || '').trim();
+      const tag = document.getElementById('hab-tag').value || '';
+      const place = (document.getElementById('hab-place').value || '').trim();
+      const memo = (document.getElementById('hab-memo').value || '').trim();
+
+      if (habitId) {
+        const h = state.habits.find(x => x.id === habitId);
+        if (h) {
+          h.title = title;
+          h.easyTitle = easyTitle;
+          h.tag = tag;
+          h.place = place;
+          h.memo = memo;
+        }
+      } else {
+        state.habits.push({ id: uid('hab'), title, easyTitle, tag, place, memo });
+        ui.sections.habits = true;
+      }
+      closeModal();
+      saveState();
+      render();
+      showToast('매일 하기를 저장했습니다.');
+    }
+
+    function deleteHabit(habitId) {
+      state.habits = state.habits.filter(h => h.id !== habitId);
+      Object.values(state.days).forEach(d => {
+        if (d.habitStatus) delete d.habitStatus[habitId];
+      });
+      closeModal();
+      saveState();
+      render();
+      showToast('매일 하기를 삭제했습니다.');
+    }
+
+    // 11D. Schedule Plan Block Modal
+    function openPlanBlockModal(dateStr, entryId, defaultStart) {
+      const day = getDayData(dateStr);
+      const entry = entryId ? day.entries.find(e => e.id === entryId) : null;
+      const sTime = entry?.planStart || defaultStart || '09:00';
+      const eTime = entry?.planEnd || minToTime(Math.min(END_HOUR * 60, timeToMin(sTime) + 60));
+
+      openModal(`
+        <form onsubmit="savePlanBlock(event, '${dateStr}', '${entryId || ''}')" class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#111111]">${entry ? '계획 블록 편집' : '계획 블록 추가'}</h3>
+            <button type="button" onclick="closeModal()" class="text-xs text-[#8C8C8C]">닫기</button>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">할 일</label>
+            <input id="plan-text" type="text" required value="${escapeHtml(entry?.text || '')}" placeholder="이 시간에 집중할 일" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">시작</label>
+              <input id="plan-start" type="time" step="300" required value="${sTime}" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">종료</label>
+              <input id="plan-end" type="time" step="300" required value="${eTime}" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">태그</label>
+              <select id="plan-tag" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl bg-white outline-none">
+                ${tagSelectOptionsHtml(entry?.tag || '')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">장소</label>
+              <input id="plan-place" type="text" value="${escapeHtml(entry?.place || '')}" placeholder="장소" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">세부 메모</label>
+            <input id="plan-memo" type="text" value="${escapeHtml(entry?.memo || '')}" placeholder="메모" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] rounded-xl outline-none" />
+          </div>
+          <div class="flex gap-2 pt-1">
+            ${entry?.planStart ? `<button type="button" onclick="removePlanTime('${dateStr}', '${entry.id}')" class="px-3 py-2.5 text-xs font-semibold text-[#666666] border border-[#DCDCDC] rounded-xl">시간 해제</button>` : ''}
+            <button type="submit" class="flex-1 py-2.5 text-xs font-semibold bg-[#111111] text-white rounded-xl">저장</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function savePlanBlock(e, dateStr, entryId) {
+      e.preventDefault();
+      const day = getDayData(dateStr);
+      const text = (document.getElementById('plan-text').value || '').trim();
+      const sMin = timeToMin(document.getElementById('plan-start').value);
+      const eMin = Math.max(sMin + MIN_DURATION, timeToMin(document.getElementById('plan-end').value));
+      const tag = document.getElementById('plan-tag').value || '';
+      const place = (document.getElementById('plan-place').value || '').trim();
+      const memo = (document.getElementById('plan-memo').value || '').trim();
+
+      if (entryId) {
+        const ent = day.entries.find(x => x.id === entryId);
+        if (ent) {
+          ent.text = text;
+          ent.planStart = minToTime(sMin);
+          ent.planEnd = minToTime(eMin);
+          ent.tag = tag;
+          ent.place = place;
+          ent.memo = memo;
+        }
+      } else {
+        day.entries.push({
+          id: uid('ent'),
+          type: 'task',
+          text,
+          status: 'open',
+          tag,
+          place,
+          memo,
+          planStart: minToTime(sMin),
+          planEnd: minToTime(eMin)
+        });
+      }
+      closeModal();
+      saveState();
+      render();
+    }
+
+    function removePlanTime(dateStr, entryId) {
+      const day = getDayData(dateStr);
+      const ent = day.entries.find(x => x.id === entryId);
+      if (ent) {
+        delete ent.planStart;
+        delete ent.planEnd;
+      }
+      closeModal();
+      saveState();
+      render();
+      showToast('시간표에서 해제했습니다. (데일리 로그에는 유지)');
+    }
+
+    // 11E. Schedule Actual Block Modal ("계획 지킴 ✓" HIDES text/reason inputs!)
+    function findOverlappingPlan(day, sMin, eMin) {
+      return (day.entries || []).find(e => {
+        if (!e.planStart || !e.planEnd || e.status === 'canceled') return false;
+        const ps = timeToMin(e.planStart);
+        const pe = timeToMin(e.planEnd);
+        return Math.max(sMin, ps) < Math.min(eMin, pe);
+      }) || null;
+    }
+
+    function openActualBlockModal(dateStr, actualId, defaultStart) {
+      const day = getDayData(dateStr);
+      const act = actualId ? day.actuals.find(a => a.id === actualId) : null;
+      const sTime = act?.start || defaultStart || '09:00';
+      const eTime = act?.end || minToTime(Math.min(END_HOUR * 60, timeToMin(sTime) + 60));
+      const overlapPlan = findOverlappingPlan(day, timeToMin(sTime), timeToMin(eTime));
+      const isKept = act ? Boolean(act.kept) : true;
+
+      openModal(`
+        <form onsubmit="saveActualBlock(event, '${dateStr}', '${actualId || ''}')" class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#111111]">${act ? '실제 기록 수정' : '실제 시간표 기록'}</h3>
+            <button type="button" onclick="closeModal()" class="text-xs text-[#8C8C8C]">닫기</button>
+          </div>
+
+          <!-- Kept vs Disrupted toggle -->
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" id="btn-act-kept" onclick="setActualModalMode(true)" class="py-2 text-xs font-semibold rounded-xl border ${isKept ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#555555] border-[#DCDCDC]'}">
+              계획 지킴 ✓
+            </button>
+            <button type="button" id="btn-act-disrupted" onclick="setActualModalMode(false)" class="py-2 text-xs font-semibold rounded-xl border ${!isKept ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#555555] border-[#DCDCDC]'}">
+              변경 · 방해
+            </button>
+          </div>
+          <input type="hidden" id="act-kept-val" value="${isKept ? '1' : '0'}" />
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">시작</label>
+              <input id="act-start" type="time" step="300" required value="${sTime}" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">종료</label>
+              <input id="act-end" type="time" step="300" required value="${eTime}" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl outline-none" />
+            </div>
+          </div>
+
+          <!-- Shown only when Kept -->
+          <div id="act-kept-hint" class="${isKept ? '' : 'hidden'} p-2.5 rounded-xl bg-[#F6F6F6] text-xs text-[#444444]">
+            ${overlapPlan
+              ? `왼쪽 계획 <b>"${escapeHtml(overlapPlan.text)}"</b>을(를) 지킨 것으로 바로 기록합니다.`
+              : `별도 입력 없이 <b>"계획대로 지킴"</b>으로 바로 기록합니다.`}
+          </div>
+
+          <!-- Shown ONLY when Disrupted -->
+          <div id="act-disrupted-fields" class="${!isKept ? '' : 'hidden'} space-y-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">실제로 한 일</label>
+              <input id="act-text" type="text" value="${escapeHtml(act && !act.kept ? act.text : '')}" placeholder="예: 긴급 미팅 대응, 휴식" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">변경 / 방해 이유</label>
+              <input id="act-reason" type="text" value="${escapeHtml(act?.reason || '')}" placeholder="예: 갑작스런 요청, 피로 누적" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            ${act ? `<button type="button" onclick="deleteActualBlock('${dateStr}', '${act.id}')" class="px-3.5 py-2.5 text-xs font-semibold text-[#666666] border border-[#DCDCDC] rounded-xl">삭제</button>` : ''}
+            <button type="submit" class="flex-1 py-2.5 text-xs font-semibold bg-[#111111] text-white rounded-xl">기록 저장</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function setActualModalMode(kept) {
+      document.getElementById('act-kept-val').value = kept ? '1' : '0';
+      const btnK = document.getElementById('btn-act-kept');
+      const btnD = document.getElementById('btn-act-disrupted');
+      const hint = document.getElementById('act-kept-hint');
+      const fields = document.getElementById('act-disrupted-fields');
+
+      if (kept) {
+        btnK.className = 'py-2 text-xs font-semibold rounded-xl border bg-[#111111] text-white border-[#111111]';
+        btnD.className = 'py-2 text-xs font-semibold rounded-xl border bg-white text-[#555555] border-[#DCDCDC]';
+        hint.classList.remove('hidden');
+        fields.classList.add('hidden');
+      } else {
+        btnD.className = 'py-2 text-xs font-semibold rounded-xl border bg-[#111111] text-white border-[#111111]';
+        btnK.className = 'py-2 text-xs font-semibold rounded-xl border bg-white text-[#555555] border-[#DCDCDC]';
+        hint.classList.add('hidden');
+        fields.classList.remove('hidden');
+      }
+    }
+
+    function saveActualBlock(e, dateStr, actualId) {
+      e.preventDefault();
+      const day = getDayData(dateStr);
+      const kept = document.getElementById('act-kept-val').value === '1';
+      const sMin = timeToMin(document.getElementById('act-start').value);
+      const eMin = Math.max(sMin + MIN_DURATION, timeToMin(document.getElementById('act-end').value));
+      const overlap = findOverlappingPlan(day, sMin, eMin);
+
+      let text = '';
+      let reason = '';
+      let linkedEntryId = '';
+
+      if (kept) {
+        if (overlap) {
+          text = overlap.text;
+          linkedEntryId = overlap.id;
+          if (overlap.type === 'task' && overlap.status === 'open') {
+            overlap.status = 'done';
+          }
+        } else {
+          text = '계획대로 지킴';
+        }
+      } else {
+        text = (document.getElementById('act-text').value || '').trim() || '계획 변경';
+        reason = (document.getElementById('act-reason').value || '').trim();
+        linkedEntryId = overlap ? overlap.id : '';
+      }
+
+      if (actualId) {
+        const act = day.actuals.find(a => a.id === actualId);
+        if (act) {
+          act.start = minToTime(sMin);
+          act.end = minToTime(eMin);
+          act.kept = kept;
+          act.text = text;
+          act.reason = reason;
+          act.linkedEntryId = linkedEntryId;
+        }
+      } else {
+        day.actuals.push({
+          id: uid('act'),
+          start: minToTime(sMin),
+          end: minToTime(eMin),
+          kept,
+          text,
+          reason,
+          linkedEntryId
+        });
+      }
+
+      closeModal();
+      saveState();
+      render();
+      showToast(kept ? '✓ 계획대로 지킴으로 기록했습니다.' : '변경 · 방해 기록을 저장했습니다.');
+    }
+
+    function deleteActualBlock(dateStr, actualId) {
+      const day = getDayData(dateStr);
+      day.actuals = day.actuals.filter(a => a.id !== actualId);
+      closeModal();
+      saveState();
+      render();
+    }
+
+    // 11F. Inbox Item Post-Edit Modal (대기 / 인생 메모)
+    function openInboxEditModal(listKey, itemId) {
+      const item = state.inbox[listKey].find(x => x.id === itemId);
+      if (!item) return;
+
+      openModal(`
+        <form onsubmit="saveInboxEdit(event, '${listKey}', '${itemId}')" class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#111111]">${listKey === 'waiting' ? '대기 항목 편집' : '인생 메모 편집'}</h3>
+            <button type="button" onclick="closeModal()" class="text-xs text-[#8C8C8C]">닫기</button>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">내용</label>
+            <input id="inb-text" type="text" required value="${escapeHtml(item.text)}" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">태그</label>
+              <select id="inb-tag" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl bg-white outline-none">
+                ${tagSelectOptionsHtml(item.tag || '')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">장소</label>
+              <input id="inb-place" type="text" value="${escapeHtml(item.place || '')}" placeholder="장소" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">세부 메모</label>
+            <textarea id="inb-memo" rows="2" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] rounded-xl outline-none resize-none">${escapeHtml(item.memo || '')}</textarea>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="deleteInboxItem('${listKey}', '${itemId}')" class="px-3.5 py-2.5 text-xs font-semibold text-[#666666] border border-[#DCDCDC] rounded-xl">삭제</button>
+            <button type="submit" class="flex-1 py-2.5 text-xs font-semibold bg-[#111111] text-white rounded-xl">저장</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveInboxEdit(e, listKey, itemId) {
+      e.preventDefault();
+      const item = state.inbox[listKey].find(x => x.id === itemId);
+      if (!item) return;
+      item.text = (document.getElementById('inb-text').value || '').trim() || item.text;
+      item.tag = document.getElementById('inb-tag').value || '';
+      item.place = (document.getElementById('inb-place').value || '').trim();
+      item.memo = (document.getElementById('inb-memo').value || '').trim();
+      closeModal();
+      saveState();
+      render();
+      showToast('수정되었습니다.');
+    }
+
+    function deleteInboxItem(listKey, itemId) {
+      state.inbox[listKey] = state.inbox[listKey].filter(x => x.id !== itemId);
+      closeModal();
+      saveState();
+      render();
+      showToast('삭제했습니다.');
+    }
+
+    // 11G. Long-Term Goal & Tag Modal (Dynamic Tag Sync Across Entire App)
+    function openGoalModal(goalId) {
+      const goal = goalId ? state.goals.find(g => g.id === goalId) : null;
+      const horizons = ['6개월', '1년', '3년', '인생'];
+
+      openModal(`
+        <form onsubmit="saveGoalModal(event, '${goalId || ''}')" class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#111111]">${goal ? '장기 목표 · 태그 수정' : '장기 목표 · 태그 추가'}</h3>
+            <button type="button" onclick="closeModal()" class="text-xs text-[#8C8C8C]">닫기</button>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">목표 이름</label>
+            <input id="goal-title" type="text" required value="${escapeHtml(goal?.title || '')}" placeholder="예: 1인 웹앱 서비스 출시" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">연결 태그 (#)</label>
+              <input id="goal-tag" type="text" required value="${escapeHtml(goal?.tag || '')}" placeholder="예: #영어공부" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#666666] mb-1">기간</label>
+              <select id="goal-horizon" class="w-full px-2.5 py-2 text-xs border border-[#DCDCDC] rounded-xl bg-white outline-none">
+                ${horizons.map(h => `<option value="${h}" ${(goal?.horizon || '1년') === h ? 'selected' : ''}>${h}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#666666] mb-1">핵심 방향 메모</label>
+            <textarea id="goal-memo" rows="2" placeholder="달성을 위한 핵심 기준" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] rounded-xl outline-none resize-none">${escapeHtml(goal?.memo || '')}</textarea>
+          </div>
+          <div class="flex gap-2 pt-1">
+            ${goal ? `<button type="button" onclick="deleteGoal('${goal.id}')" class="px-3.5 py-2.5 text-xs font-semibold text-[#666666] border border-[#DCDCDC] rounded-xl">삭제</button>` : ''}
+            <button type="submit" class="flex-1 py-2.5 text-xs font-semibold bg-[#111111] text-white rounded-xl">저장</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveGoalModal(e, goalId) {
+      e.preventDefault();
+      const title = (document.getElementById('goal-title').value || '').trim();
+      const newTag = normalizeTag(document.getElementById('goal-tag').value);
+      const horizon = document.getElementById('goal-horizon').value || '1년';
+      const memo = (document.getElementById('goal-memo').value || '').trim();
+      if (!title || !newTag) return;
+
+      if (goalId) {
+        const g = state.goals.find(x => x.id === goalId);
+        if (g) {
+          const oldTag = g.tag;
+          g.title = title;
+          g.tag = newTag;
+          g.horizon = horizon;
+          g.memo = memo;
+          // Rename oldTag -> newTag across all records if changed
+          if (oldTag && oldTag !== newTag) {
+            state.habits.forEach(h => { if (h.tag === oldTag) h.tag = newTag; });
+            Object.values(state.days).forEach(d => {
+              (d.entries || []).forEach(ent => { if (ent.tag === oldTag) ent.tag = newTag; });
+            });
+            state.inbox.waiting.forEach(w => { if (w.tag === oldTag) w.tag = newTag; });
+            state.inbox.lifeNotes.forEach(n => { if (n.tag === oldTag) n.tag = newTag; });
+            if (ui.inputTag === oldTag) ui.inputTag = newTag;
+            if (ui.feedFilter.tag === oldTag) ui.feedFilter.tag = newTag;
+            if (ui.archiveFilter.tag === oldTag) ui.archiveFilter.tag = newTag;
+          }
+        }
+      } else {
+        state.goals.push({ id: uid('goal'), title, tag: newTag, horizon, memo });
+      }
+      closeModal();
+      saveState();
+      render();
+      showToast(`${newTag} 목표가 저장되었습니다.`);
+    }
+
+    function deleteGoal(goalId) {
+      const g = state.goals.find(x => x.id === goalId);
+      state.goals = state.goals.filter(x => x.id !== goalId);
+      if (g) {
+        if (ui.inputTag === g.tag) ui.inputTag = '';
+        if (ui.feedFilter.tag === g.tag) ui.feedFilter.tag = 'all';
+        if (ui.archiveFilter.tag === g.tag) ui.archiveFilter.tag = 'all';
+      }
+      closeModal();
+      saveState();
+      render();
+      showToast('목표를 삭제했습니다.');
+    }
+
+    // Quick Add Task Directly Under a Goal (to Today or Waiting)
+    function openQuickGoalTaskModal(goalId) {
+      const goal = state.goals.find(g => g.id === goalId);
+      if (!goal) return;
+
+      openModal(`
+        <form onsubmit="saveQuickGoalTask(event, '${goalId}')" class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6]">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#111111] text-white">${escapeHtml(goal.tag)}</span>
+              <h3 class="text-sm font-bold text-[#111111]">과업 추가</h3>
+            </div>
+            <button type="button" onclick="closeModal()" class="text-xs text-[#8C8C8C]">닫기</button>
+          </div>
+          <div class="text-[11px] text-[#777777] truncate">${escapeHtml(goal.title)}</div>
+          <input id="qgt-text" type="text" required placeholder="이 목표를 위해 실행할 과업" class="w-full px-3 py-2 text-xs border border-[#DCDCDC] focus:border-[#111111] rounded-xl outline-none" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="qgt-dest" value="today" checked class="peer hidden" />
+              <div class="py-2 text-center text-xs font-semibold rounded-xl border border-[#DCDCDC] text-[#555555] peer-checked:bg-[#111111] peer-checked:text-white peer-checked:border-[#111111]">
+                오늘 데일리 로그
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="qgt-dest" value="waiting" class="peer hidden" />
+              <div class="py-2 text-center text-xs font-semibold rounded-xl border border-[#DCDCDC] text-[#555555] peer-checked:bg-[#111111] peer-checked:text-white peer-checked:border-[#111111]">
+                대기함
+              </div>
+            </label>
+          </div>
+          <button type="submit" class="w-full py-2.5 text-xs font-semibold bg-[#111111] text-white rounded-xl">과업 등록</button>
+        </form>
+      `);
+    }
+
+    function saveQuickGoalTask(e, goalId) {
+      e.preventDefault();
+      const goal = state.goals.find(g => g.id === goalId);
+      if (!goal) return;
+      const text = (document.getElementById('qgt-text').value || '').trim();
+      if (!text) return;
+      const dest = document.querySelector('input[name="qgt-dest"]:checked')?.value || 'today';
+
+      if (dest === 'today') {
+        const day = getDayData(ui.selectedDate);
+        day.entries.push({
+          id: uid('ent'),
+          type: 'task',
+          text,
+          status: 'open',
+          tag: goal.tag,
+          place: '',
+          memo: ''
+        });
+      } else {
+        state.inbox.waiting.unshift({
+          id: uid('wait'),
+          text,
+          tag: goal.tag,
+          place: '',
+          memo: '',
+          fromDate: ''
+        });
+      }
+      closeModal();
+      saveState();
+      render();
+      showToast(`${goal.tag} 과업을 추가했습니다.`);
+    }
+
+    // 11H. Monthly Mini Calendar Modal (3-Level Monochrome Density Dots)
+    function openCalendarModal() {
+      ui.calendarYm = ui.selectedDate.slice(0, 7);
+      renderCalendarModal();
+    }
+
+    function shiftCalendarMonth(delta) {
+      const [y, m] = ui.calendarYm.split('-').map(Number);
+      const dt = new Date(y, m - 1 + delta, 1);
+      ui.calendarYm = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}`;
+      renderCalendarModal();
+    }
+
+    function renderCalendarModal() {
+      const [y, m] = ui.calendarYm.split('-').map(Number);
+      const firstDay = new Date(y, m - 1, 1).getDay();
+      const lastDate = new Date(y, m, 0).getDate();
+      const realToday = getTodayStr();
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
+
+      for (let d = 1; d <= lastDate; d++) {
+        const ds = `${y}-${pad2(m)}-${pad2(d)}`;
+        const dayData = state.days[ds];
+        const entries = dayData?.entries || [];
+        const tasks = entries.filter(e => e.type === 'task' && e.status !== 'canceled');
+        const done = tasks.filter(e => e.status === 'done').length;
+
+        let dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>`;
+        if (entries.length > 0) {
+          const ratio = tasks.length > 0 ? done / tasks.length : 0.2;
+          const dotColor = ratio >= 0.7 ? 'bg-[#111111]' : (ratio > 0 ? 'bg-[#888888]' : 'bg-[#CCCCCC]');
+          dotHtml = `<span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>`;
+        }
+
+        const isSel = ds === ui.selectedDate;
+        const isRealToday = ds === realToday;
+
+        cells += `
+          <button onclick="jumpToDate('${ds}', false)" class="py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${isSel ? 'bg-[#111111] text-white' : (isRealToday ? 'border border-[#111111] text-[#111111] font-bold' : 'text-[#222222] hover:bg-[#F2F2F2]')}">
+            <span class="text-xs leading-none">${d}</span>
+            ${isSel ? `<span class="w-1.5 h-1.5 rounded-full ${entries.length > 0 ? 'bg-white' : 'bg-transparent'}"></span>` : dotHtml}
+          </button>
+        `;
+      }
+
+      openModal(`
+        <div class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6]">
+          <div class="flex items-center justify-between">
+            <button onclick="shiftCalendarMonth(-1)" class="w-8 h-8 rounded-lg hover:bg-[#F2F2F2] text-sm">‹</button>
+            <span class="text-sm font-bold text-[#111111]">${y}년 ${m}월</span>
+            <button onclick="shiftCalendarMonth(1)" class="w-8 h-8 rounded-lg hover:bg-[#F2F2F2] text-sm">›</button>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[10px] font-semibold text-[#8C8C8C]">
+            ${WEEKDAYS_KO.map(w => `<div class="py-1">${w}</div>`).join('')}
+          </div>
+          <div class="grid grid-cols-7 gap-1">
+            ${cells}
+          </div>
+          <div class="pt-2 border-t border-[#F0F0F0] flex items-center justify-between text-[10px] text-[#777777]">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#CCCCCC]"></span>기록</span>
+              <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#888888]"></span>일부 완료</span>
+              <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>높은 완료</span>
+            </div>
+            <button onclick="jumpToDate('${realToday}', false)" class="font-bold text-[#111111]">오늘로</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // 11I. Data Management Modal (Accumulated Table, CSV, JSON Backup/Restore, Empty Note, PWA Guide)
+    function collectAllRowsForExport() {
+      const rows = [];
+      Object.keys(state.days).sort((a, b) => b.localeCompare(a)).forEach(dateStr => {
+        const day = state.days[dateStr];
+        (day.entries || []).forEach(e => {
+          const act = (day.actuals || []).find(a => a.linkedEntryId === e.id);
+          rows.push({
+            date: dateStr,
+            type: e.type === 'task' ? '• 할일' : (e.type === 'event' ? '○ 사건' : '– 메모'),
+            text: e.text,
+            status: e.type === 'task' ? (e.status || 'open') : '-',
+            tag: e.tag || '',
+            detail: [e.place ? `@${e.place}` : '', e.memo || ''].filter(Boolean).join(' / '),
+            plan: e.planStart && e.planEnd ? `${e.planStart}-${e.planEnd}` : '',
+            actual: act ? `${act.start}-${act.end} (${act.kept ? '지킴' : '변경'})` : ''
+          });
+        });
+      });
+      return rows;
+    }
+
+    function openDataModal() {
+      const rows = collectAllRowsForExport();
+      openModal(`
+        <div class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6] max-h-[85dvh] flex flex-col">
+          <div class="flex items-center justify-between shrink-0">
+            <div>
+              <h3 class="text-sm font-bold text-[#111111]">누적 데이터 & 백업</h3>
+              <p class="text-[10px] text-[#8C8C8C]">브라우저/기기 내부 영구 자동 저장 (${APP_VERSION})</p>
+            </div>
+            <button onclick="closeModal()" class="text-xs text-[#8C8C8C]">닫기</button>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-3 gap-1.5 shrink-0">
+            <button onclick="exportCSV()" class="py-2 text-[11px] font-semibold bg-[#111111] text-white rounded-xl">CSV 내보내기</button>
+            <button onclick="exportJSON()" class="py-2 text-[11px] font-semibold border border-[#111111] text-[#111111] rounded-xl">JSON 백업</button>
+            <button onclick="triggerJSONImport()" class="py-2 text-[11px] font-semibold border border-[#DCDCDC] text-[#333333] rounded-xl">JSON 복원</button>
+          </div>
+
+          <!-- Accumulated Table Preview -->
+          <div class="flex-1 min-h-0 overflow-auto border border-[#E6E6E6] rounded-xl">
+            <table class="w-full text-[10px] text-left border-collapse">
+              <thead class="bg-[#F5F5F5] sticky top-0 text-[#555555]">
+                <tr>
+                  <th class="p-1.5 border-b border-[#E6E6E6]">날짜</th>
+                  <th class="p-1.5 border-b border-[#E6E6E6]">유형</th>
+                  <th class="p-1.5 border-b border-[#E6E6E6]">내용</th>
+                  <th class="p-1.5 border-b border-[#E6E6E6]">태그</th>
+                  <th class="p-1.5 border-b border-[#E6E6E6]">계획</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#F0F0F0]">
+                ${rows.length === 0
+                  ? `<tr><td colspan="5" class="p-4 text-center text-[#999999]">누적 기록이 없습니다.</td></tr>`
+                  : rows.slice(0, 60).map(r => `
+                    <tr>
+                      <td class="p-1.5 whitespace-nowrap text-[#777777]">${r.date.slice(5)}</td>
+                      <td class="p-1.5 whitespace-nowrap">${r.type}</td>
+                      <td class="p-1.5 max-w-[140px] truncate text-[#111111]">${escapeHtml(r.text)}</td>
+                      <td class="p-1.5 whitespace-nowrap text-[#666666]">${escapeHtml(r.tag)}</td>
+                      <td class="p-1.5 whitespace-nowrap text-[#777777]">${r.plan}</td>
+                    </tr>
+                  `).join('')
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Smartphone PWA & Empty Note Reset -->
+          <div class="pt-2 border-t border-[#EFEFEF] space-y-2 shrink-0">
+            <div class="p-2.5 rounded-xl bg-[#F7F7F7] text-[11px] text-[#444444] leading-relaxed">
+              <b>스마트폰 홈 화면 앱 설치:</b><br/>
+              · 아이폰(Safari): 하단 공유(□↑) → <b>홈 화면에 추가</b><br/>
+              · 안드로이드(Chrome): 우측 상단 ⋮ → <b>홈 화면에 추가</b>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="openEmptyNoteConfirm()" class="flex-1 py-2 text-[11px] font-semibold border border-[#DCDCDC] text-[#555555] rounded-xl hover:bg-[#F5F5F5]">
+                빈 노트로 시작
+              </button>
+              <button onclick="restoreSampleData()" class="px-3 py-2 text-[11px] font-medium text-[#8C8C8C] rounded-xl hover:bg-[#F5F5F5]">
+                샘플 복원
+              </button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function openEmptyNoteConfirm() {
+      openModal(`
+        <div class="sheet-anim w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border border-[#E6E6E6]">
+          <h3 class="text-sm font-bold text-[#111111]">빈 노트로 시작할까요?</h3>
+          <p class="text-xs text-[#666666] leading-relaxed">샘플 기록을 지우고 내 실제 불렛저널로 새롭게 시작합니다. 필요하면 먼저 JSON 백업을 받아 두세요.</p>
+          <div class="space-y-1.5">
+            <button onclick="clearToEmptyNote(true)" class="w-full py-2.5 text-xs font-semibold bg-[#111111] text-white rounded-xl">
+              목표·매일 하기 틀은 유지하고 기록만 비우기
+            </button>
+            <button onclick="clearToEmptyNote(false)" class="w-full py-2.5 text-xs font-semibold border border-[#111111] text-[#111111] rounded-xl">
+              완전 백지로 초기화
+            </button>
+            <button onclick="openDataModal()" class="w-full py-2 text-xs text-[#777777]">취소</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function clearToEmptyNote(keepFramework) {
+      const today = getTodayStr();
+      if (keepFramework) {
+        state.days = { [today]: { habitStatus: {}, entries: [], actuals: [] } };
+        state.inbox = { waiting: [], lifeNotes: [] };
+        state.weeklyReflections = {};
+      } else {
+        state = {
+          version: APP_VERSION,
+          lastSavedAt: new Date().toISOString(),
+          goals: [],
+          habits: [],
+          days: { [today]: { habitStatus: {}, entries: [], actuals: [] } },
+          inbox: { waiting: [], lifeNotes: [] },
+          weeklyReflections: {}
+        };
+      }
+      ui.selectedDate = today;
+      ui.inputTag = '';
+      ui.inboxInputTag = '';
+      ui.feedFilter.tag = 'all';
+      ui.archiveFilter.tag = 'all';
+      closeModal();
+      saveState();
+      render();
+      showToast('새 빈 노트로 시작했습니다.');
+    }
+
+    function restoreSampleData() {
+      state = createInitialState();
+      ui.selectedDate = getTodayStr();
+      closeModal();
+      saveState();
+      render();
+      showToast('샘플 데이터를 복원했습니다.');
+    }
+
+    function exportCSV() {
+      const rows = collectAllRowsForExport();
+      const headers = ['날짜', '유형', '내용', '상태', '태그', '장소/메모', '계획시간', '실제시간'];
+      const esc = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+      const csv = '\uFEFF' + [
+        headers.map(esc).join(','),
+        ...rows.map(r => [r.date, r.type, r.text, r.status, r.tag, r.detail, r.plan, r.actual].map(esc).join(','))
+      ].join('\n');
+
+      downloadFile(csv, `bullet_journal_${getTodayStr()}.csv`, 'text/csv;charset=utf-8;');
+      showToast('CSV 파일을 내보냈습니다.');
+    }
+
+    function exportJSON() {
+      const json = JSON.stringify(state, null, 2);
+      downloadFile(json, `bullet_journal_backup_${getTodayStr()}.json`, 'application/json;charset=utf-8;');
+      showToast('JSON 백업을 저장했습니다.');
+    }
+
+    function downloadFile(content, filename, mime) {
+      try {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        showToast('다운로드에 실패했습니다.');
+      }
+    }
+
+    function triggerJSONImport() {
+      const inp = document.getElementById('json-import-input');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    const jsonImportEl = document.getElementById('json-import-input');
+    if (jsonImportEl) {
+      jsonImportEl.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!imported || typeof imported !== 'object' || !imported.days) {
+              showToast('올바른 불렛저널 백업 파일이 아닙니다.');
+              return;
+            }
+            state = imported;
+            if (!Array.isArray(state.goals)) state.goals = [];
+            if (!Array.isArray(state.habits)) state.habits = [];
+            if (!state.inbox) state.inbox = { waiting: [], lifeNotes: [] };
+            if (!state.weeklyReflections) state.weeklyReflections = {};
+            saveState();
+            closeModal();
+            render();
+            showToast('백업 데이터를 복원했습니다.');
+          } catch (err) {
+            showToast('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    /* =========================================================================
+       12. INITIAL BOOT (Safe for both normal load & Preview iframe)
+       ========================================================================= */
+    function bootApp() {
+      try {
+        render();
+      } catch (err) {
+        const main = document.getElementById('app-main');
+        if (main) {
+          main.innerHTML = `<div class="p-4 text-xs text-[#111111]">화면 초기화 오류: ${escapeHtml(err && err.message ? err.message : String(err))}</div>`;
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
