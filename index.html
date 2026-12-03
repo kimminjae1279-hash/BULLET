@@ -840,15 +840,17 @@
     };
 
     let saveTimer = null;
-    function saveState() {
+    function saveState(nextState = state) {
       try {
-        state.lastSavedAt = new Date().toISOString();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        nextState.lastSavedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
         ui.saveBadge = '저장됨';
         const badgeEl = document.getElementById('save-status-badge');
         if (badgeEl) badgeEl.textContent = '● 저장됨';
+        return true;
       } catch (err) {
         showToast('저장 공간이 부족해 저장에 실패했습니다.');
+        return false;
       }
     }
 
@@ -903,8 +905,8 @@
        3. SVG ICONS (100% MONOCHROME)
        ========================================================================= */
     const ICONS = {
-      chevron: (open) => `
-        <svg class="w-4 h-4 text-[#777777] chevron-icon ${open ? 'chevron-open' : ''}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      chevron: (open, color = 'text-[#777777]') => `
+        <svg class="w-4 h-4 ${color} chevron-icon ${open ? 'chevron-open' : ''}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 7.5L10 12.5L15 7.5" />
         </svg>`,
       send: `
@@ -1456,12 +1458,12 @@
         html += `
           <div class="border-b border-[#DCDCDC] bg-white/95">
             <!-- Month Header (Flat) -->
-            <button onclick="toggleFeedCollapse('${mKey}')" class="w-full px-4 py-2.5 flex items-center justify-between bg-[#F4F4F4] hover:bg-[#ECECEC] text-left">
+            <button onclick="toggleFeedCollapse('${mKey}')" class="w-full px-4 py-2.5 flex items-center justify-between bg-[#292929] hover:bg-[#404040] text-left">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-[#111111]">${formatMonthLabel(ym)}</span>
-                <span class="text-[11px] text-[#666666]">${monthCount}건</span>
+                <span class="text-xs font-bold text-white">${formatMonthLabel(ym)}</span>
+                <span class="text-[11px] text-[#D4D4D4]">${monthCount}건</span>
               </div>
-              ${ICONS.chevron(mOpen)}
+              ${ICONS.chevron(mOpen, 'text-white')}
             </button>
         `;
 
@@ -1474,10 +1476,10 @@
             html += `
               <div class="border-t border-[#E6E6E6]">
                 <!-- Week Header (Flat, zero left indent) -->
-                <button onclick="toggleFeedCollapse('${wKey}')" class="w-full px-4 py-2 flex items-center justify-between bg-[#FAFAFA] hover:bg-[#F2F2F2] text-left">
+                <button onclick="toggleFeedCollapse('${wKey}')" class="w-full px-4 py-2 flex items-center justify-between bg-[#D4D4D4] hover:bg-[#C7C7C7] text-left">
                   <div class="flex items-center gap-2">
                     <span class="text-[12px] font-semibold text-[#333333]">${formatWeekLabel(weekKey)}</span>
-                    <span class="text-[11px] text-[#888888]">${weekCount}</span>
+                    <span class="text-[11px] text-[#555555]">${weekCount}</span>
                   </div>
                   ${ICONS.chevron(wOpen)}
                 </button>
@@ -1489,9 +1491,9 @@
                 const dOpen = !ui.feedCollapsed[dKey];
 
                 html += `
-                  <div class="border-t border-[#F0F0F0]">
+                  <div class="border-t border-[#DCDCDC]">
                     <!-- Day Header (Flat, zero left indent) -->
-                    <div class="px-4 py-2 flex items-center justify-between bg-white">
+                    <div class="px-4 py-2 flex items-center justify-between bg-[#F4F4F4]">
                       <button onclick="toggleFeedCollapse('${dKey}')" class="flex-1 flex items-center gap-2 text-left">
                         <span class="text-[13px] font-bold text-[#111111]">${formatShortDate(dateStr)}</span>
                         <span class="text-[11px] text-[#8C8C8C]">${entries.length}</span>
@@ -1708,6 +1710,8 @@
           const mode = handleEl ? handleEl.dataset.handle : 'move'; // 'move' | 'top' | 'bottom'
 
           const startY = e.clientY;
+          const originalTop = block.style.top;
+          const originalHeight = block.style.height;
           let moved = false;
           let curStart = origStart;
           let curEnd = origEnd;
@@ -1754,12 +1758,18 @@
             }
           }
 
-          function onPointerUp() {
+          function onPointerUp(ev) {
             block.removeEventListener('pointermove', onPointerMove);
             block.removeEventListener('pointerup', onPointerUp);
             block.removeEventListener('pointercancel', onPointerUp);
             block.classList.remove('dragging');
             if (badge) badge.classList.add('hidden');
+
+            if (ev.type === 'pointercancel') {
+              block.style.top = originalTop;
+              block.style.height = originalHeight;
+              return;
+            }
 
             if (!moved) {
               // Short tap -> open edit sheet
@@ -3733,11 +3743,18 @@
 
     // 11I. Data Management Modal (Accumulated Table, CSV, JSON Backup/Restore, Empty Note, PWA Guide)
     function collectAllRowsForExport() {
+      const actualSummary = act => `${act.start}-${act.end} (${act.kept ? '지킴' : '변경'})`;
       const rows = [];
       Object.keys(state.days).sort((a, b) => b.localeCompare(a)).forEach(dateStr => {
         const day = state.days[dateStr];
+        const firstActualByEntry = new Map();
+        for (const act of day.actuals || []) {
+          if (!firstActualByEntry.has(act.linkedEntryId)) firstActualByEntry.set(act.linkedEntryId, act);
+        }
+        const includedActuals = new Set();
         (day.entries || []).forEach(e => {
-          const act = (day.actuals || []).find(a => a.linkedEntryId === e.id);
+          const act = firstActualByEntry.get(e.id);
+          if (act) includedActuals.add(act);
           rows.push({
             date: dateStr,
             type: e.type === 'task' ? '• 할일' : (e.type === 'event' ? '○ 사건' : '– 메모'),
@@ -3746,9 +3763,22 @@
             tag: e.tag || '',
             detail: [e.place ? `@${e.place}` : '', e.memo || ''].filter(Boolean).join(' / '),
             plan: e.planStart && e.planEnd ? `${e.planStart}-${e.planEnd}` : '',
-            actual: act ? `${act.start}-${act.end} (${act.kept ? '지킴' : '변경'})` : ''
+            actual: act ? actualSummary(act) : ''
           });
         });
+        for (const act of day.actuals || []) {
+          if (includedActuals.has(act)) continue;
+          rows.push({
+            date: dateStr,
+            type: '실제 시간표',
+            text: act.text,
+            status: '',
+            tag: '',
+            detail: act.reason || '',
+            plan: '',
+            actual: actualSummary(act)
+          });
+        }
       });
       return rows;
     }
@@ -3919,6 +3949,31 @@
       }
     }
 
+    function isValidBackup(backup) {
+      const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+      const recordsWithText = (list, field) => Array.isArray(list) && list.every(row =>
+        isRecord(row) && typeof row.id === 'string' && typeof row[field] === 'string' &&
+        Object.values(row).every(value => typeof value === 'string' || typeof value === 'boolean')
+      );
+
+      return isRecord(backup) &&
+        recordsWithText(backup.goals, 'title') &&
+        recordsWithText(backup.habits, 'title') &&
+        isRecord(backup.inbox) &&
+        recordsWithText(backup.inbox.waiting, 'text') &&
+        recordsWithText(backup.inbox.lifeNotes, 'text') &&
+        isRecord(backup.weeklyReflections) &&
+        Object.values(backup.weeklyReflections).every(value => typeof value === 'string') &&
+        isRecord(backup.days) &&
+        Object.values(backup.days).every(day =>
+          isRecord(day) && isRecord(day.habitStatus) &&
+          Object.values(day.habitStatus).every(isRecord) &&
+          recordsWithText(day.entries, 'text') &&
+          recordsWithText(day.actuals, 'text') &&
+          day.actuals.every(act => typeof act.start === 'string' && typeof act.end === 'string')
+        );
+    }
+
     const jsonImportEl = document.getElementById('json-import-input');
     if (jsonImportEl) {
       jsonImportEl.addEventListener('change', (e) => {
@@ -3928,16 +3983,12 @@
         reader.onload = () => {
           try {
             const imported = JSON.parse(reader.result);
-            if (!imported || typeof imported !== 'object' || !imported.days) {
+            if (!isValidBackup(imported)) {
               showToast('올바른 불렛저널 백업 파일이 아닙니다.');
               return;
             }
+            if (!saveState(imported)) return;
             state = imported;
-            if (!Array.isArray(state.goals)) state.goals = [];
-            if (!Array.isArray(state.habits)) state.habits = [];
-            if (!state.inbox) state.inbox = { waiting: [], lifeNotes: [] };
-            if (!state.weeklyReflections) state.weeklyReflections = {};
-            saveState();
             closeModal();
             render();
             showToast('백업 데이터를 복원했습니다.');
